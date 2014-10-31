@@ -18,6 +18,7 @@ Not yet scoped
 #Platforms
 ##Amstrad NC100
 Initial target. Runs entirely off PCMCIA memory card. Various things like NMI handling to finish off
+
 Supported components
 - LCD display panel
 - Banked memory (16K flexible banks)
@@ -28,6 +29,7 @@ Supported components
 
 Unsupported
 - Sound
+- NMI (suspend/auto-poweroff)
 
 ##Amstrad NC200
 Close relative of the NC100. Sitting on my desk, scoping
@@ -38,6 +40,7 @@ because.....). System code gets to root fs mounting but not yet a floppy or keyb
 UZIX supported MSX so the pieces to do a port sort of exist, at least for MSX2. However it needs someone who understands the large and complex world of MSX to undertake such a port
 ##SocZ80 (128MHz T80)
 The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API so it does not currently run. On the TODO list to fix soon. Includes some useful support for modern things like SD card
+
 Supported components
 - USB virtual serial
 - Real serial port
