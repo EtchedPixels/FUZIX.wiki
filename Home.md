@@ -35,7 +35,7 @@ Unsupported
 Close relative of the NC100. Sitting on my desk, scoping
 ##Amstrad PCW8256/8512/9256/9512/...
 Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
-because.....). System code gets to root fs mounting but not yet a floppy or keyboard driver
+because.....). System code gets to root fs mounting but no floppy driver yet.
 ##MSX
 UZIX supported MSX so the pieces to do a port sort of exist, at least for MSX2. However it needs someone who understands the large and complex world of MSX to undertake such a port
 ##SocZ80 (128MHz T80)
