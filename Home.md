@@ -2,7 +2,7 @@
 ## Z80
 Current development target. Supports Z80 and clones with banked memory and suitable I/O devices.
 ## Z180
-Not yet supported. The main gap is finishing off and testing the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers
+Not yet supported. The main gap is finishing off and testing the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers. In theory you could knock something up equivalent to UZI180 using the fixed bank allocator for now.
 ## 6502
 Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps !
 ## 6809
@@ -32,7 +32,23 @@ Unsupported
 - NMI (suspend/auto-poweroff)
 
 ##Amstrad NC200
-Close relative of the NC100. Sitting on my desk, scoping
+Runs entirely off PCMCIA memory card. Various things like power buttons to sort out
+
+Supported components
+- LCD display panel (but not yet with the right sized fonts so you'll need a magnifier)
+- Banked memory (16K flexible banks)
+- Keyboard
+- Serial port (but not yet speed setting)
+- PCMCIA port
+- Printer
+
+Unsupported
+- Sound
+- Power button
+- Backlight control
+- Floppy drive
+
+
 ##Amstrad PCW8256/8512/9256/9512/...
 Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
 because.....). System code gets to root fs mounting but no floppy driver yet.
