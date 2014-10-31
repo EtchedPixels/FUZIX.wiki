@@ -32,7 +32,7 @@ Initial code sketched out but boot loader and floppy drivers not yet written. Th
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
 
-Other possible targets that appear sufficiently capable include: N8VEM, Sinclair Spectrum +2A/3 (although the banking is quite awkward), Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap), Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area), Microbee (awkward to support binary sizes of 32K however), Sam Coupe, Sord M5, Coleco Adam, Camputers Lynx, C128+ in Z80 mode, Newbrain, ABC806, Memotech MTX512 and some of the Sharp MZ systems as supported in MZIX. Probably a few others too.
+Other possible targets that appear sufficiently capable include: N8VEM, Sinclair Spectrum +2A/3 (although the banking is quite awkward), Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap), Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area), Microbee (awkward to support binary sizes over 32K however), Sam Coupe, Sord M5, Coleco Adam, Camputers Lynx, C128+ in Z80 mode, Newbrain, ABC806, Memotech MTX512 and some of the Sharp MZ systems as supported in MZIX. Probably a few others too.
 
 #System Calls
 The following calls are implemented
