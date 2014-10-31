@@ -1,0 +1,110 @@
+#Architectures
+## Z80
+Current development target. Supports Z80 and clones with banked memory and suitable I/O devices.
+## Z180
+Not yet supported. The main gap is finishing off and testing the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers
+## 6502
+Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps !
+## 6809
+Core code builds with gcc 6809. No long long so would need some fiddling to get time_t right. Some work likely to be needed. Code is very tight, size is smaller than Z80.
+## 6811K0 etc
+Not yet scoped
+
+#Compilers
+- [SDCC 3.4](http://sdcc.sourceforge.net) (Z80) 
+- [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
+- [CC65](http://cc65.github.io/cc65/) (6502), currentish git snapshot needed
+
+#Platforms
+##Amstrad NC100
+Initial target. Runs entirely off PCMCIA memory card. Various things like NMI handling to finish off
+##Amstrad NC200
+Close relative of the NC100. Sitting on my desk, scoping
+##Amstrad PCW8256/8512/9256/9512/...
+Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
+because.....). System code gets to root fs mounting but not yet a floppy or keyboard driver
+##MSX
+UZIX supported MSX so the pieces to do a port sort of exist, at least for MSX2. However it needs someone who understands the large and complex world of MSX to undertake such a port
+##SocZ80 (128MHz T80)
+The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API. On the TODO list. Includes some useful support for modern things like SD card
+##Tandy TRS80
+Initial code sketched out but boot loader and floppy drivers not yet written. The Tandy has some odd memory banking limits so is probably usefully limited to singletasking mode unless a hard disk is present or one of the big third party or Z180 expanders
+##Z80Pack
+Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
+
+Other possible targets that appear sufficiently capable include: N8VEM, Sinclair Spectrum +2A/3 (although the banking is quite awkward), Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap), Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area), Microbee (awkward to support binary sizes of 32K however), Sam Coupe, Sord M5, Coleco Adam, Camputers Lynx, C128+ in Z80 mode, Newbrain, ABC806, Memotech MTX512 and some of the Sharp MZ systems as supported in MZIX. Probably a few others too.
+
+#System Calls
+The following calls are implemented
+- _exit
+- open (3 argument)
+- close
+- rename
+- mknod
+- link
+- unlink
+- read
+- write
+- lseek
+- chdir
+- sync
+- access
+- chmod
+- chown
+- stat
+- fstat
+- dup
+- getpid
+- getppid
+- getuid
+- umask
+- _getfsys
+- execve
+- _getdirent (internals for readdir)
+- setuid
+- setgid
+- time
+- stime
+- ioctl
+- brk
+- sbrk
+- fork
+- mount (no r/o mount yet)
+- umount
+- signal (not all SYS5 signalling yet supported correctly)
+- dup2
+- pause (including timed pause)
+- alarm
+- kill
+- pipe
+- getgid
+- times
+- utime
+- geteuid
+- getegid
+- chroot
+- fcntl
+- fchdir
+- fchmod
+- fchown
+- mkdir
+- rmdir
+- setpgrp (SYS5 style)
+- _uname (uname bits plus sysconf bits)
+- waitpid
+- uadmin (SYS5 style reboot etc)
+- nice
+- _sigdisp (sighold, sigrelse)
+
+#File System
+
+The file system is based upon the UZI file system but has been extended to 30 character filenames and the superblock has an 'epoch' base to allow for time beyond 2038 in a window.
+
+#Tools
+
+The standalone tools provided are
+- Chmem - set the memory slot for a binary
+- Fsck - fsck a Fuzix fs
+- Mkfs - Make a Fuzix fs
+- Ucp - A tool for building and modifying Fuzix file systems. Really wants replacing with a script parsing
+  tool that assembles a file system from a recipe
