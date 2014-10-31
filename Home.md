@@ -18,6 +18,16 @@ Not yet scoped
 #Platforms
 ##Amstrad NC100
 Initial target. Runs entirely off PCMCIA memory card. Various things like NMI handling to finish off
+Supported components
+- LCD display panel
+- Banked memory (16K flexible banks)
+- Keyboard
+- Serial port (but not yet speed setting)
+- PCMCIA port
+- Printer
+Unsupported
+- Sound
+
 ##Amstrad NC200
 Close relative of the NC100. Sitting on my desk, scoping
 ##Amstrad PCW8256/8512/9256/9512/...
@@ -26,11 +36,30 @@ because.....). System code gets to root fs mounting but not yet a floppy or keyb
 ##MSX
 UZIX supported MSX so the pieces to do a port sort of exist, at least for MSX2. However it needs someone who understands the large and complex world of MSX to undertake such a port
 ##SocZ80 (128MHz T80)
-The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API. On the TODO list. Includes some useful support for modern things like SD card
+The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API so it does not currently run. On the TODO list to fix soon. Includes some useful support for modern things like SD card
+Supported components
+- USB virtual serial
+- Real serial port
+- MMU (configured for 16K banking)
+- Serial port
+- RAM discs
+- SD card
+- Timer
+Unsupported Components
+- Serial speed setting with newer FPGA firmware
+- Flash memory interface
+- Ethernet on newer FPGA firmware
+
 ##Tandy TRS80
 Initial code sketched out but boot loader and floppy drivers not yet written. The Tandy has some odd memory banking limits so is probably usefully limited to singletasking mode unless a hard disk is present or one of the big third party or Z180 expanders
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
+Supported components
+- Consoles 0-2
+- Memory banking (fixed banks)
+- Virtual Floppy A, B, C, D
+- Virtual Hard Disk I
+- Virtual Hard Disk J (swap)
 
 Other possible targets that appear sufficiently capable include: N8VEM, Sinclair Spectrum +2A/3 (although the banking is quite awkward), Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap), Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area), Microbee (awkward to support binary sizes over 32K however), Sam Coupe, Sord M5, Coleco Adam, Camputers Lynx, C128+ in Z80 mode, Newbrain, ABC806, Memotech MTX512 and some of the Sharp MZ systems as supported in MZIX. Probably a few others too.
 
