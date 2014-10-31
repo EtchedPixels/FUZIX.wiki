@@ -25,6 +25,7 @@ Supported components
 - Serial port (but not yet speed setting)
 - PCMCIA port
 - Printer
+
 Unsupported
 - Sound
 
@@ -45,7 +46,8 @@ Supported components
 - RAM discs
 - SD card
 - Timer
-Unsupported Components
+
+Unsupported
 - Serial speed setting with newer FPGA firmware
 - Flash memory interface
 - Ethernet on newer FPGA firmware
