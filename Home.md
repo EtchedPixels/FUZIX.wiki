@@ -75,6 +75,7 @@ Unsupported
 Initial code sketched out but boot loader and floppy drivers not yet written. The Tandy has some odd memory banking limits so is probably usefully limited to singletasking mode unless a hard disk is present or one of the big third party or Z180 expanders
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
+
 Supported components
 - Consoles 0-2
 - Memory banking (fixed banks)
