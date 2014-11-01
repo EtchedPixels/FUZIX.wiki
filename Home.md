@@ -52,6 +52,12 @@ Unsupported
 ##Amstrad PCW8256/8512/9256/9512/...
 Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
 because.....). System code gets to root fs mounting but no floppy driver yet.
+
+##Epson PX-4plus
+Sketching this out as a test case for "how small can we go". The PX-4plus has 128(120?)K of I/O addressible RAMdisc, 64K of RAM and the ability to overlay a 32K ROM pod over 0x6000-0xBFFF. At the moment this port is just the basic bits fleshed out and compiled to see how the memory map would look and whether it would fit.
+
+There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.nifty.com/takeda-toshiya/>
+
 ##MSX
 UZIX supported MSX so the pieces to do a port sort of exist, at least for MSX2. However it needs someone who understands the large and complex world of MSX to undertake such a port
 ##SocZ80 (128MHz T80)
