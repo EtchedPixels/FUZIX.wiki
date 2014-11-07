@@ -9,6 +9,9 @@ Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 out
 Core code builds with gcc 6809. No long long so would need some fiddling to get time_t right. Some work likely to be needed. Code is very tight, size is smaller than Z80.
 ## 6811K0 etc
 Not yet scoped
+## TI99/4A
+This has a gcc that ought to work for the 99/4A and Geneve. The Geneve had 8 x 8K pages with flexible banking and hard disks etc. However the TI is a completely different instruction set to anything mainstream
+
 
 #Compilers
 - [SDCC 3.4](http://sdcc.sourceforge.net) (Z80) 
