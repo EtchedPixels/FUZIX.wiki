@@ -43,15 +43,21 @@ Right now that has to be two steps - fcc needs a lot of work to make it hide all
 
 Then
 
-ucp filesystem
-cd wherever
-get foo
-chmod foo 755
-exit
+`ucp filesystem`
+
+`cd wherever`
+
+`get foo`
+
+`chmod foo 755`
+
+`exit`
 
 ## Notes
 
 stdio is currently not entirely well
+
 time is broken
+
 signals/alarm seems to be busted (probably kernel side)
 
