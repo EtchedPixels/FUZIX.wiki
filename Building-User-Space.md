@@ -2,6 +2,7 @@
 
 This is all a bit messy so it will be best if this is in the Wiki for the moment
 
+`
 cd Library/tools
 make binman fcc fsize syscall
 
@@ -21,11 +22,12 @@ cp syslib.lib /opt/fcc/lib/c.lib
 
 cd ../include
 cp -r * ../opt/fcc/include/
-
+`
 ## Build application code
-
+`
 fcc foo.c -c
 fcc foo.rel -o foo
+`
 
 Right now that has to be two steps - fcc needs a lot of work to make it hide all the sdcc weirdness
 
