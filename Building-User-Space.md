@@ -2,32 +2,42 @@
 
 This is all a bit messy so it will be best if this is in the Wiki for the moment
 
-`
-cd Library/tools
-make binman fcc fsize syscall
+`cd Library/tools`
 
-mkdir /opt/fcc            # currently hardcoded
-mkdir /opt/fcc/bin /opt/fcc/lib /opt/fcc/include
+`make binman fcc fsize syscall`
 
-cp binman fcc /opt/fcc/bin
+`mkdir /opt/fcc            # currently hardcoded`
 
-cd ../libs
-../tools/syscall
-cd fuzix
-make
-cd ..
-make
-cp crt0.rel /opt/fcc/lib
-cp syslib.lib /opt/fcc/lib/c.lib
+`mkdir /opt/fcc/bin /opt/fcc/lib /opt/fcc/include`
 
-cd ../include
-cp -r * ../opt/fcc/include/
-`
+`cp binman fcc /opt/fcc/bin`
+
+`cd ../libs`
+
+`../tools/syscall`
+
+`cd fuzix`
+
+`make`
+
+`cd ..`
+
+`make`
+
+`cp crt0.rel /opt/fcc/lib`
+
+`cp syslib.lib /opt/fcc/lib/c.lib`
+
+`cd ../include`
+
+`cp -r * ../opt/fcc/include/`
+
 ## Build application code
-`
-fcc foo.c -c
-fcc foo.rel -o foo
-`
+
+`fcc foo.c -c`
+
+`fcc foo.rel -o foo`
+
 
 Right now that has to be two steps - fcc needs a lot of work to make it hide all the sdcc weirdness
 
