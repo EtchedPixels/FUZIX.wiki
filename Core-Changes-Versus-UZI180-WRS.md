@@ -13,7 +13,6 @@ Changes made (base UZI-WRS) before this became git tracked:
 - added uarea.u_root and ref/derefs for it on fork/exit/startup
 - n_open starts from udata.u_root and also checks for /.. through root
 - modified execve() to honour O_CLOEXEC (sort of)
-		(CLOEXEC should be per fd not per file handle!: FIXME) 
 - support for O_NDELAY on tty_read (open doesn't do blocking for
   carrier at all yet, and write is complicated)
 - Added fcntl method
@@ -33,7 +32,7 @@ Changes made (base UZI-WRS) before this became git tracked:
 - keep a pointer to the offsets we play with in seek (saves 139 bytes)
 - add CONFIG_ options for idump and monitor trap (saves over 1K by default
   and fixes a bug)
-- Move long boot up texts into buf[0-2] (cheap trick) (saves 302 bytes)
+- Move long boot up texts into buf 0-2 (cheap trick) (saves 302 bytes)
 - All swap* names are now switch* ready for adding a real swapper
 - Fix bug in new open() that gave unknown error for opening an unknown file
 - Add setpgrp(), and change kill() to honour 0, and -ve for process groups
