@@ -49,7 +49,7 @@ Then
 
 `get foo`
 
-`chmod foo 755`
+`chmod 755 foo`
 
 `exit`
 
