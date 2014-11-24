@@ -54,7 +54,7 @@ Unsupported
 
 ##Amstrad PCW8256/8512/9256/9512/...
 Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
-because.....). System code gets to root fs mounting but no floppy driver yet.
+because.....). Root fs mounts but floppy driver seems to load wrong data once we step off track 0
 
 ##Epson PX-4plus
 Sketching this out as a test case for "how small can we go". The PX-4plus has 128(120?)K of I/O addressible RAMdisc, 64K of RAM and the ability to overlay a 32K ROM pod over 0x6000-0xBFFF. At the moment this port is just the basic bits fleshed out and compiled to see how the memory map would look and whether it would fit.
@@ -62,7 +62,8 @@ Sketching this out as a test case for "how small can we go". The PX-4plus has 12
 There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.nifty.com/takeda-toshiya/>
 
 ##MSX
-UZIX supported MSX so the pieces to do a port sort of exist, at least for MSX2. However it needs someone who understands the large and complex world of MSX to undertake such a port
+Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. MSX1 port has some experimental code to find disk ROMs but not yet any drivers for that or keyboard.
+
 ##SocZ80 (128MHz T80)
 The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API so it does not currently run. On the TODO list to fix soon. Includes some useful support for modern things like SD card
 
@@ -82,6 +83,7 @@ Unsupported
 
 ##Tandy TRS80
 Initial code sketched out but boot loader and floppy drivers not yet written. The Tandy has some odd memory banking limits so is probably usefully limited to singletasking mode unless a hard disk is present or one of the big third party or Z180 expanders
+
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
 
@@ -92,7 +94,34 @@ Supported components
 - Virtual Hard Disk I
 - Virtual Hard Disk J (swap)
 
-Other possible targets that appear sufficiently capable include: N8VEM, Sinclair Spectrum +2A/3 (although the banking is quite awkward), Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap), Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area), Microbee (awkward to support binary sizes over 32K however), Sam Coupe, Sord M5, Coleco Adam, Camputers Lynx, C128+ in Z80 mode, Newbrain, ABC806, Memotech MTX512 and some of the Sharp MZ systems as supported in MZIX. Probably a few others too.
+##ZX128
+Sinclair Spectrum 128 and related platforms. See https://github.com/atsidaev/FUZIX/commits/master
+
+There are multiple machines which allow only the low 32K to be banked (or have other effective rules that
+cause this limit). Some of the code for this is now in BANK32 but it needs the proof of concept finishing. In particular the uarea stash must move depending upon the program size.
+
+- Memotech MTX512
+- Microbee. Only the low 32K is banked, but some options to stuff things in add on ROM
+- N8VEM Mark 1 and Mark 2: Only the low 32K is banked (but there are *lots* of banks)
+- TRS80 - you can only switch either the upper or lower bank externally not both, so once you add most of the big expanders that were supported you are in this class
+
+Other possible targets that appear sufficiently capable
+
+- ABC806
+- Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area)
+- Amstrad PCW16
+- C128+ in Z80 mode
+- Camputers Lynx
+- Coleco Adam
+- N8VEM Mark 4 (Z180)
+- Newbrain
+- Sam Coupe
+- Sinclair Spectrum +2A/3 (although the banking is quite awkward)
+- Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap) (see ZX128)
+- Sord M5
+- Some of the Sharp MZ systems as supported in MZIX. 
+
+Probably a few others too.
 
 #System Calls
 The following calls are implemented
