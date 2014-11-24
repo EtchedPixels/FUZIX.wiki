@@ -1,3 +1,7 @@
+## Note
+
+Everything here is now hopefully historical except for the notes about where the tools need to go.
+
 ## Current temporary instructions
 
 This is all a bit messy so it will be best if this is in the Wiki for the moment
