@@ -97,6 +97,7 @@ Supported components
 ##ZX128
 Sinclair Spectrum 128 and related platforms. See https://github.com/atsidaev/FUZIX/commits/master
 
+## Other Targets
 There are multiple machines which allow only the low 32K to be banked (or have other effective rules that
 cause this limit). Some of the code for this is now in BANK32 but it needs the proof of concept finishing. In particular the uarea stash must move depending upon the program size.
 
