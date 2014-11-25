@@ -34,7 +34,7 @@ The TODO List
 - 2.11BSD optimisations for blk_alloc/free and i_alloc_free
 - Sort on read in/write out for block tables
 - Sticky bits
-- Does the OMU fnction pointer based open/create/mk* approach save memory versus
+- Does the OMU function pointer based open/create/mk* approach save memory versus
   UZI style ?
 - UMZIX has a neat "make anything" function unifying a lot of the creation logic
 - Missing from System 5 equivalence (ignoring streams and sys5 ipc)
