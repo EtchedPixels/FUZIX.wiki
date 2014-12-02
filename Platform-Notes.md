@@ -2,11 +2,16 @@
 
 ## Z80
 
-Current development platform. 
+Current development platform. Boots to userspace and runs applications although far from stable.
 
 ## 6809
 
-Some code written and built no actual complete platform yet, lots to flesh out
+Test code replaces the ROM images for the xroar Dragon64 emulator and gets to the point of wanting to mount a file system. Support should work for single memory bank systems, MMU style and also SAM style with no common RAM (ick).
+
+Standalone tools have been updated to support both big and little endian file systems.
+
+Next stop is a disk driver.
+
 
 ## 650x
 
@@ -16,16 +21,20 @@ Proof of concept compile of the core code only
 
 ## Flexible 16K banks
 
-This is the ideal arrangement and is found on MSX, Amstrad PCW and some other systems. Higher end 6809 systems generally implement 8K banks but these can be used in pairs with the 16K bank code.
+This is the ideal arrangement and is found on MSX, Amstrad PCW and some other systems. Higher end 6809 systems generally implement 8K banks but these can be used in pairs with the 16K bank code. Somewhat tested.
 
 ## Flexible 32K banks
 
-This configuration works but requires some udata copying on process switching.
+This configuration works but requires some udata copying on process switching. Minimally tested.
 
 ## Fixed banks
 
 Systems with a common and multiple banks that sit below or above the fixed common. This model is used for systems that have a fixed banking setup (eg Z80Pack) and also for those where there is paging but a given page can only occupying a fixed address range. Some systems have the top 32K fixed which is a bit limiting for
-process space size. Possibly the kernel could in future be packed in a low 32K block and the top of the bank in such cases and "large" program would need the top section copying to/from another page on task switch. Might be needed for the uBee, Memotech MTX and N8VEM mark 2. The C128 roughly fits this pattern
+process space size. Tested.
+
+## 32K bank with fixed top
+
+This works like a 32K banked system but the upper chunks of "large" programs are copied (lazily) on taskswitch to and from blocks of the upper memory. Might be needed for the uBee, Memotech MTX and N8VEM mark 2. The C128 roughly fits this pattern. Test code is written but currently binman can't handle the kernel images with a giant hole in the middle that this produces.
 
 ## Single 16K window is bankable
 
@@ -33,7 +42,7 @@ Common on 6502 boxes in particular. Good model for single process, large memory,
 
 ## Linear Map
 
-Needs the hole code finishing and debugging as well as relocatable binaries. Could then probably support M68K if some of the 16bitisms were cleaned up. Given the core assumptions of the kernel probably not useful beyond Atari ST, Sinclair QL, Early Mac. In fact a RetroBSD port would probably be better even then.
+Needs the hole code finishing and debugging as well as relocatable binaries. Could then probably support M68K if some of the 16bitisms were cleaned up. Given the core assumptions of the kernel probably not useful beyond Atari ST, Sinclair QL, Early Mac. In fact a RetroBSD port would probably be better even then. Not yet tested.
 
 # Oddballs
 
@@ -47,7 +56,7 @@ ROM is bankable in 16K with a lot of ROM space available. RAM is split into 16K 
 
 ## SAM based 6809
 
-Tandy COCO, Dragon64 etc. These have cartridge and system ROMs in a 32K bank plus two 32K banks of RAM. Either RAM bank can be mapped low, or they can be mapped low and high together but only in one layout. Needs the OS in cartridge and probably due to the layout limits a 6509 type approach
+Tandy COCO, Dragon64 etc. These have cartridge and system ROMs in a 32K bank plus two 32K banks of RAM. Either RAM bank can be mapped low, or they can be mapped low and high together but only in one layout. Needs the OS in cartridge. Some tricky bits in the interrupt and IRQ paths but this model is now supported.
 
 ## SAM Coupe
 
