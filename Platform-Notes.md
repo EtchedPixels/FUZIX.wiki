@@ -62,13 +62,44 @@ Tandy COCO, Dragon64 etc. These have cartridge and system ROMs in a 32K bank plu
 
 32K banks but with 16K granularity. 32K banking should work but there may be tricks we can pull with the better granularity.
 
-## Sinclair Spectrum 128
+## Sinclair Spectrum And Clones
 
-Top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges but cannot have RAM in it. Any port would probably need to use banked interface II cartridges and be extremely silly.
+### Sinclair Spectrum 128K and +2 grey ('classic')
 
-## Sinclair Spectrum +2A/+3
+The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. The cannot however be RAM as the R/W select line is not routed to the cartridge. Any port would probably need to use banked interface II cartridges and be extremely silly.
 
-Only allows a few patterns but sufficient we get a user space map, and a kernel map. Would still need a hard disk for swapping
+### Sinclair Spectrum +2A/B and +3
+
+The Spectrum +2A/B and +3 extend the Sinclair Spectrum 128K bank model, adding a few new patterns. Unlike the older models it can run CP/M. It adds a new paging mode which permits one of four fixed combinations to be used. In theory its sufficient as the kernel can sit in banks 6,3 + the non screen part of bank 7, while user processes can live in 0/1/2 (for 48K) and 4/5 (allowing a second 32K resident task). Slightly tricky as part of bank 7 and bank 3 needs to be made to match up as the "common" area.
+
+### Russian Spectrum clones
+
+The Pentagon, Scorpion, Sprinter and others, extend the 128K bank model with extra bits to handle extra banks. Also some models, could bank extra RAM where there would normally be ROM. More info about the Spectrum banking on the different models : http://zx-pk.ru/archive/index.php/t-11490.html
+
+### Super Upgrade
+
+The Super upgrade for the original ZX Spectrum, adds the same ram bank model of the Pentagon and the +2, plus the +2A/B +3 ROM pages and additional ROM pager that access a 512KiB flash memory on 32 banks of 16KiB. In other words, converts a ZX Spectrum on a Spectrum 128KiB with extended rom/ram banks, but without shadow video screen.
+
+### Floppy interfaces
+
+The ZX Spectrum 128 had no official floppy disk controller. Third-party hardware (like the Betadisk interfaces popular in Eastern Europe) was designed to be compatible with old software, so contains some problematic features like the FDC port only being accessible by code within a 256-bytes long area of ROM. Outside this area any requests to FDC ports are ignored. This makes any disk driver implementation very tricky until we have a smarter linker.
+
+These are the "most" popular options :
+
+ - Disciple and +D interface : Based on a WDC1772 , like the SAM Coupe
+ - Beta disk : Based on WD1793 . Pretty common on the Russian clones.
+ - Spectrum +3 floppy interface : Based on uPD765 (I8272), and nearly identical to Amstrad CPC floppy interface. Could be added to +2A/B models and perhaps to the Super Upgrade
+ - Opus Discovery: more common in the UK and Europe but still quite unusual
+
+### Hard Disks And CF
+
+None of these are period but are more common with retro fans today
+
+ - DivIDE : IDE adapters for the Spectrum. 16bit registers are presented via latched low/high pairs and data can be block copied using INIR/OTIR
+ - ZXATAsp : Combo IDE, CF, memory adapter for up to 512KB
+ - ZXCF+: CF and memory adapter for up to 1MB
+
+At least on the ZXCF/ZXMatrix variant the banks can be used for swap or disk, however they are limited to the low 16K so not directly usable for all process RAM.
 
 ## SocZ80
 
