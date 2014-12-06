@@ -121,6 +121,7 @@ Other possible targets that appear sufficiently capable
 - Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap) (see ZX128)
 - Sord M5
 - Some of the Sharp MZ systems as supported in MZIX. 
+-- Tatung Einstein 256. This bizarre machine has 64K of RAM, and 192K of graphics RAM which is not directly CPU accessible but large chunks of which could be used for paging.
 
 Probably a few others too.
 
