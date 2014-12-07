@@ -8,10 +8,7 @@ Current development platform. Boots to userspace and runs applications although 
 
 Test code replaces the ROM images for the xroar Dragon64 emulator and gets to the point of wanting to mount a file system. Support should work for single memory bank systems, MMU style and also SAM style with no common RAM (ick).
 
-Standalone tools have been updated to support both big and little endian file systems.
-
-Next stop is a disk driver.
-
+Standalone tools have been updated to support both big and little endian file systems and the kernel can mount and being file system processing. The usermode library and tools have yet to be re-targetted to gcc 6809.
 
 ## 650x
 
@@ -38,7 +35,17 @@ This works like a 32K banked system but the upper chunks of "large" programs are
 
 ## Single 16K window is bankable
 
-Common on 6502 boxes in particular. Good model for single process, large memory, useless model for multi-process. Not supported.
+Common on 6502 boxes in particular. Good model for single process, large memory, useless model for multi-process. In the simple case this is not supported because you really want 32K of program memory.
+
+In the case where you have only 16K bankable memory but have either a 6809 CPU (where the kernel fits in 32K including data if you squeeze hard) then it becomes more practical and larger programs can lazy copy from a 16K bank into a common block for the other half of the 32K (and also run banked with their own common in theory).
+
+Thus it should be possible to support the Spectrum 128K using a banked interface 2 cartridge. Some other platforms may work if they also have switchable ROM/RAM mappings and you can put the core kernel into ROM as the kernel requirements for RAM are under 10K.
+
+## External Memory Banks Accessed By I/O
+
+For example the Tatung Einsten 256 which has 192 of GPU memory much of which can simply be re-purposed. This can be implemented as a pure swap based with a ramdisc driver for the swap. However given the presence of a suitable real swap device it may be better to implement the copier in switchin/switchout, so that you can also use real media as swap. It should also be faster that way - but this hasn't been benchmarked.
+
+Sufficient real RAM or banked RAM is needed to hold the kernel and user process in memory.
 
 ## Linear Map
 
