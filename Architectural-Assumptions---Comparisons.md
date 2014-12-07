@@ -6,7 +6,7 @@ FUZIX derives from UZI and UZI180. It inherits the following basic assumptions
 
 - Pointers and integers are 16bit. Fixing this requires some cleaning up of the syscall interfaces and also adding some new uaddr_t types that would be 16/32bit as needed. Could be done for say 68000 but see above.
 
-- A 64bit type is available for time. Wants fixing as an assumption and some helpers using for non Z80 ports
+- A 64bit type is available for time_t for userspace (or is wrapped). The kernel now uses helpers and only requires a 32bit type is available.
 
 It benefits from but does not need
 
