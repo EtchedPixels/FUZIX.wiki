@@ -1,0 +1,39 @@
+= Is it an RTOS
+
+No. Most of these platforms can't keep time while doing disk I/O let alone run real time.
+
+= Do I need an RTC
+
+Ideally yes. The kernel hooks aren't really implemented for it yet (we need to lock the seconds to the RTC) but as most platforms have to do long interrupt disables during floppy disk I/O it is useful to have. A few platforms (eg Amstrad PCW8256) have some clever hardware 'missed timer tick' counters we need to use instead
+
+= How much RAM does it need
+
+For the kernel itself generally about 8-10K plus any platform overhead like framebuffers. More is better as it translates into more disk buffers.
+
+For user processes you need whatever the architecture and application size you want will be. At least 32K in most cases, a bit less for 6809 a lot more for 6502.
+
+This assumes the kernel itself is ROMmed. If not add the kernel code (24-30K 6809, about 40K Z80, about 48K 6502)
+
+= Will it run on a 32bit processor
+
+Right now no. It has some 16bitisms in it but they are fixable given a suitable target
+
+= Do I need a timer interrupt
+
+For multi-processing yes. For single process arguably you only need a keyboard interrupt and an RTC
+
+= Do I need serial interrupts for the console
+
+The kernel can poll the serial lines but that may involve using a fast (eg 1KHz+) timer interrupt. To get the best behaviour when idle most platforms lacking serial IRQ spin polling the serial ports when idle. That means in most cases you get good serial behaviour.
+
+= What about bitbanged serial ports
+
+I'm terribly sorry for you 8)
+
+= Can I run this on a PIC/Atmel/etc
+
+You could run an emulator on the PIC or similar. Really however the basic architecture of these machines generally splits 'program' flash and 'data'. Unix doesn't think like that. You could conceivably put all your programs into flash memory and make your executable format contain the initial data to load, and the XIP address/mappings for the "program" in the flash. You'd still have to decide how to partition RAM between apps though.
+
+= I'd like to deploy FUZIX in a product
+
+I really wouldn't do that, certainly not yet, and quite possibly not ever.
