@@ -6,7 +6,7 @@ Not yet supported. The main gap is finishing off and testing the (ex ELKS) hole 
 ## 6502
 Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model.
 ## 6809
-Core code builds with gcc 6809. No long long so would need some fiddling to get time_t right. Some work likely to be needed. Code is very tight, size is smaller than Z80.
+Core code builds with gcc 6809. No long long so would need some fiddling to get time_t right. Tools have been updated to include big-endina fs support but no userspace build yet. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
 ## 6811K0 etc
 Not yet scoped
 ## TI99/4A
@@ -64,6 +64,22 @@ There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.ni
 ##MSX
 Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. MSX1 port has some experimental code to find disk ROMs but not yet any drivers for that or keyboard.
 
+##MTX512
+Boots to full userspace under emulation.
+
+Supported Components
+- SDX/FDX 80 column display
+- Keyboard
+- SDX floppy (not FDX)
+- Silicon disc
+- Z80 DART serial ports
+
+Unsupported Components
+- Sound
+- FDX floppy
+- Rememorizer
+- VDP based 40 column display (partially done)
+
 ##SocZ80 (128MHz T80)
 The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API so it does not currently run. On the TODO list to fix soon. Includes some useful support for modern things like SD card
 
@@ -101,10 +117,8 @@ Sinclair Spectrum 128 and related platforms. See https://github.com/atsidaev/FUZ
 There are multiple machines which allow only the low 32K to be banked (or have other effective rules that
 cause this limit). Some of the code for this is now in BANK32 but it needs the proof of concept finishing. In particular the uarea stash must move depending upon the program size.
 
-- Memotech MTX512
 - Microbee. Only the low 32K is banked, but some options to stuff things in add on ROM
 - N8VEM Mark 1 and Mark 2: Only the low 32K is banked (but there are *lots* of banks)
-- TRS80 - you can only switch either the upper or lower bank externally not both, so once you add most of the big expanders that were supported you are in this class
 
 Other possible targets that appear sufficiently capable
 
@@ -121,7 +135,8 @@ Other possible targets that appear sufficiently capable
 - Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap) (see ZX128)
 - Sord M5
 - Some of the Sharp MZ systems as supported in MZIX. 
--- Tatung Einstein 256. This bizarre machine has 64K of RAM, and 192K of graphics RAM which is not directly CPU accessible but large chunks of which could be used for paging.
+- Tatung Einstein 256. This bizarre machine has 64K of RAM, and 192K of graphics RAM which is not directly CPU accessible but large chunks of which could be used for paging.
+- Later Thompson DCM series machines (mostly sold in France)
 
 Probably a few others too.
 
