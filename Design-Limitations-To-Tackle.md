@@ -11,7 +11,7 @@ It is also very hard to write a swap driver for a banked memory box because exec
 top bank of the new process. To do that requires switching banks which means switching out the stack that is
 in use.
 
-# User and Kernel contexts are in places confused
+# User and Kernel Contexts Are, In Places, Confused
 
 Signal return in particular, both off the back of a syscall and off interrupt returns is a sort of hybrid space. It doesn't matter that much currently as the processors don't have that distinction (other than being a pain to debug) but will matter in order to sort processors like the 68008
 
@@ -25,4 +25,4 @@ Console echo is done on the interrupt path. This means that it races tty output.
 
 We cannot rely on a TX done interrupt for the serial case because a lot of hardware of that era doesn't have one.
 
-One possibility may be to implement some kind of deferred processing so that echo in an IRQ is processed by the video output logic if it was runnign during the interrupt. That means adding a minimal but new set of locking primitives to the core code.
+One possibility may be to implement some kind of deferred processing so that echo in an IRQ is processed by the video output logic if it was running during the interrupt. That means adding a minimal but new set of locking primitives to the core code.
