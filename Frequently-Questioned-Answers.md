@@ -32,7 +32,9 @@ I'm terribly sorry for you 8)
 
 # Can I run this on a PIC/Atmel/etc
 
-You could run an emulator on the PIC or similar. Really however the basic architecture of these machines generally splits 'program' flash and 'data'. Unix doesn't think like that. You could conceivably put all your programs into flash memory and make your executable format contain the initial data to load, and the XIP address/mappings for the "program" in the flash. You'd still have to decide how to partition RAM between apps though.
+You could run an emulator on the PIC or similar. Really however the basic architecture of these machines generally splits 'program' flash and 'data'. Unix doesn't think like that. You could conceivably put all your programs into flash memory and make your executable format contain the initial data to load, and the XIP address/mappings for the "program" in the flash. You'd still have to decide how to partition RAM between apps though. Might be simpler to run an emulator on the PIC.
+
+One possible exception to this is the ESP8266 as it has an SD interface and while it has separate I-RAM and D-RAM it does have RAM for both, and a reasonable amount, plus executable flash to hold the kernel.
 
 # I'd like to deploy FUZIX in a product
 
