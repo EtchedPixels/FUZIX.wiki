@@ -53,6 +53,8 @@ SDCC can't easily go round packing structures to nice sizes. The Z80 has no mult
 
 - assigning 1 << n to an I/O port causes the compiler to fail. Workaround - assign it to a temporary register, call a dummy function, then assign the dummy (or use out explicitly). Fixed in git
 
+- SDCC __interrupt generates irq entry/exit logic that is only safe on the CMOS Z80 processor. On an NMOS box it may corrupt the IRQ status. FUZIX uses its own IRQ on/off/restore functionality which avoids this.
+
 ### Missing Features
 
 Just in case anyone fancies hacking SDCC/SDLDZ80 rather than Fuzix
