@@ -97,8 +97,23 @@ Unsupported
 - Flash memory interface
 - Ethernet on newer FPGA firmware
 
-##Tandy TRS80
-Initial code sketched out but boot loader and floppy drivers not yet written. The Tandy has some odd memory banking limits so is probably usefully limited to singletasking mode unless a hard disk is present or one of the big third party or Z180 expanders
+##Tandy TRS80 Model 4/4P
+Boots to full userspace under emulation (sdltrs). As there is only 128K of RAM swap is fairly essential.
+
+**WARNING** this port will currently simply grab your first hard disc and use it as swap. Partitioning and labelling are not yet done. Do not boot it on a real system without making backups!
+
+Supported components
+- Text mode console
+- 128K base memory banks (no other expanders yet)
+- Floppy controller
+- WD1010 hard disk controller
+- Serial (untested)
+- RTC at 0xB0-0xBF
+
+Unsupported
+- Double sided disks
+- Single/double density detection
+- Radio Shack add on graphics card
 
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
@@ -136,7 +151,7 @@ Other possible targets that appear sufficiently capable
 - Sord M5
 - Some of the Sharp MZ systems as supported in MZIX. 
 - Tatung Einstein 256. This bizarre machine has 64K of RAM, and 192K of graphics RAM which is not directly CPU accessible but large chunks of which could be used for paging.
-- Later Thompson DCM series machines (mostly sold in France)
+- Later Thompson DCM series machines (mostly sold in France). This would be a difficult port due to the small banked memory window
 
 Probably a few others too.
 
