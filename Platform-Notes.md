@@ -22,7 +22,7 @@ This is the ideal arrangement and is found on MSX, Amstrad PCW and some other sy
 
 ## Flexible 32K banks
 
-This configuration works but requires some udata copying on process switching. Minimally tested.
+This configuration works but requires some udata copying on process switching. This configuration is hard to get right as the kernel map contains no user pages. Requires special bank handling code. Currently only done for the 6809/Dragon port using the SAM multiplexor hardware.
 
 ## Fixed banks
 
@@ -43,7 +43,7 @@ Thus it should be possible to support the Spectrum 128K using a banked interface
 
 ## External Memory Banks Accessed By I/O
 
-For example the Tatung Einsten 256 which has 192 of GPU memory much of which can simply be re-purposed. This can be implemented as a pure swap based with a ramdisc driver for the swap. However given the presence of a suitable real swap device it may be better to implement the copier in switchin/switchout, so that you can also use real media as swap. It should also be faster that way - but this hasn't been benchmarked.
+For example the Tatung Einsten 256 which has 192Kb of GPU memory much of which can simply be re-purposed. This can be implemented as a pure swap based with a ramdisc driver for the swap. However given the presence of a suitable real swap device it may be better to implement the copier in switchin/switchout, so that you can also use real media as swap. It should also be faster that way - but this hasn't been benchmarked.
 
 Sufficient real RAM or banked RAM is needed to hold the kernel and user process in memory.
 
