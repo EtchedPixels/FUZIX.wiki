@@ -13,7 +13,6 @@ The TODO List
 - Relocatable binary format
 - Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS
 - "Shared" library support and maybe RLE compressed binaries. Shared in the sense of disk saving not memory
-- uptime/load average
 - bogomips 8)
 - Report CPU type (Z80/Z180/T80 etc)
 - Finish SYS5 signal interfaces (SIGSTOP handling, SIGCHLD etc)
