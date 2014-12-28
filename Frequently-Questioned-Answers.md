@@ -4,7 +4,7 @@ No. Most of these platforms can't keep time while doing disk I/O let alone run r
 
 # Do I need an RTC
 
-Ideally yes. The kernel hooks aren't really implemented for it yet (we need to lock the seconds to the RTC) but as most platforms have to do long interrupt disables during floppy disk I/O it is useful to have. A few platforms (eg Amstrad PCW8256) have some clever hardware 'missed timer tick' counters we need to use instead
+Ideally yes. The kernel will treat the seconds from the RTC as a free running second timer and use this to lock its internal clock. As most platforms have to do long interrupt disables during floppy disk I/O it is useful to have. A few platforms (eg Amstrad PCW8256) have some clever hardware 'missed timer tick' counters we need to use instead. The RTC is only used to lock the kernel clock so problems like non Y2K safe RTC chips in older systems don't matter.
 
 # How much RAM does it need
 
