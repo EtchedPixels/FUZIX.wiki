@@ -2,7 +2,7 @@
 ## Z80
 Current development target. Supports Z80 and clones with banked memory and suitable I/O devices.
 ## Z180
-Not yet supported. The main gap is finishing off and testing the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers. In theory you could knock something up equivalent to UZI180 using the fixed bank allocator for now.
+Supported using the banked model. The main gap is finishing off and testing the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers.
 ## 6502
 Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model.
 ## 6809
@@ -14,7 +14,7 @@ This has a gcc that ought to work for the 99/4A and Geneve. The Geneve had 8 x 8
 
 
 #Compilers
-- [SDCC 3.4](http://sdcc.sourceforge.net) (Z80) 
+- [SDCC 3.4.1](http://sdcc.sourceforge.net) (Z80) 
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
 - [CC65](http://cc65.github.io/cc65/) (6502), currentish git snapshot needed
 
@@ -79,6 +79,33 @@ Unsupported Components
 - FDX floppy
 - Rememorizer
 - VDP based 40 column display (partially done)
+
+##N8VEM Mark IV (Z180)
+
+The current Z180 based N8VEM 'DIY' kit board. For more information about N8VEM see http://n8vem-sbc.pbworks.com/w/page/4200908/FrontPage
+
+(The Mark1, Mark2 and Zeta are not currently supported)
+
+Supported Components
+- IDE
+- Serial
+
+Unsupported Components
+- SD Card
+- ECB Bus
+
+##P112 (Z180)
+
+A Z180 single board computer available in kit or built form: https://661.org/p112/
+
+With 1MB RAM.
+
+Supported Components
+- G-IDE
+- Serial
+
+Unsupported Components
+- All the rest
 
 ##SocZ80 (128MHz T80)
 The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API so it does not currently run. On the TODO list to fix soon. Includes some useful support for modern things like SD card
