@@ -10,6 +10,11 @@ The TODO List
 - Much debugging
 - Stabilize libc
 - Make fcc a useful tool for wrapping sdcc
+- Implement a map_page_low map_page_high helper pair so that we can have generic tricks.s code for 16K banking (using them for the fork bank copy). 
+- Add hooks to swap.c so that we can also implement two part swap using the same helpers to swap high pages on a banked image.
+- Implement paging stubs for 32K banking that flip user<->kernel and stack while fliping the full address space
+- Combine them in 32K banking mode with support for map_page_low + bounce buffer to get a common tricks.s,
+  and for a 32K banked generic usercopy
 - Relocatable binary format
 - Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS
 - "Shared" library support and maybe RLE compressed binaries. Shared in the sense of disk saving not memory
