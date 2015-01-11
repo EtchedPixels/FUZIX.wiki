@@ -34,7 +34,7 @@ This is all a bit messy so it will be best if this is in the Wiki for the moment
 
 `cd ../include`
 
-`cp -r * ../opt/fcc/include/`
+`cp -r * /opt/fcc/include/`
 
 ## Build application code
 
