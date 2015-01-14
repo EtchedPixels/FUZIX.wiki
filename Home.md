@@ -127,8 +127,6 @@ Unsupported
 ##Tandy TRS80 Model 4/4P
 Boots to full userspace under emulation (sdltrs). As there is only 128K of RAM swap is fairly essential.
 
-**WARNING** this port will currently simply grab your first hard disc and use it as swap. Partitioning and labelling are not yet done. Do not boot it on a real system without making backups!
-
 Supported components
 - Text mode console
 - 128K base memory banks (no other expanders yet)
@@ -243,6 +241,43 @@ The following calls are implemented
 - uadmin (SYS5 style reboot etc)
 - nice
 - _sigdisp (sighold, sigrelse)
+- flock
+- getpgrp
+
+#Signals
+- SIGHUP (minimally implemented for tty hangup)
+- SIGINT
+- SIGQUIT
+- SIGILL (not supported by most processors)
+- SIGTRAP (not supported by most processors)
+- SIGABRT/SIGIOT
+- SIGBUS (used to signal NULL scribbles)
+- SIGFPE (C library support for divison by zero)
+- SIGKILL
+- SIGUSR1
+- SIGSEGV (not supported by processors so used to signal NULL call/jumps)
+- SIGUSR2
+- SIGPIPE
+- SIGALRM
+- SIGTERM
+- SIGSTKFLT (not supported by any processors yet)
+- SIGCHLD (*not yet implemented*)
+- SIGCONT
+- SIGSTOP (* not yet implemented *)
+- SIGTSTP (* not yet implemented *)
+- SIGTTIN (not implemented)
+- SIGTTOU (not implemented)
+- SIGURG (not yet used for anything)
+- SIGXCPU (not implemented)
+- SIGXFSZ (not yet implemented)
+- SIGVTALRM (not supported)
+- SIGPROF (not supported)
+- SIGWINCH (no GUI yet)
+- SIGIO (not supported)
+- SIGPWR (not supported yet, will be relevant to things like NC100/200)
+- SIGSYS
+
+
 
 #File System
 
