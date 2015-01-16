@@ -17,6 +17,7 @@ Please add any you find to the list and guess a rough priority ordering
 - getfsent/getfstype etc
 - getline/getdelim
 - getloadavg
+- strfry
 
 
 # Other Tasks
