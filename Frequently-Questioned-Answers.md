@@ -1,6 +1,7 @@
 # Is it an RTOS
 
 No. Most of these platforms can't keep time while doing disk I/O let alone run real time.
+However, this is an embedded OS.
 
 # Do I need an RTC
 
