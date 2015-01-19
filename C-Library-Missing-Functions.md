@@ -4,7 +4,7 @@ Please add any you find to the list and guess a rough priority ordering
 - stpcpy _medium difficulty_
 - snprintf _hard_
 - mkstemp _medium difficulty_
-- getpagesize _hard_
+- getpagesize _easy_ (all our current targets are either MMU-less or using banking/segmentation with fixed size blocks)
 - strftime _hard_
 - cuserid/getlogin/getlogin_r _hard_
 - termcap _hard_
