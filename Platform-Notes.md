@@ -12,7 +12,7 @@ Standalone tools have been updated to support both big and little endian file sy
 
 ## 650x
 
-Proof of concept compile of the core code only
+Boots to a userspace shell on the tgl6502 emulation. This is a 6502 with a fairly sane memory management unit. Less sane MMU can probably also be used, but platforms that bank only a 16K window will need some compiler/linker work first. 6509 is *special*, it would need quite distinct support in some areas. It's also however probably the cleanest to support although memory hungry (only 64K banks).
 
 # Standard Banking Types
 
@@ -49,7 +49,11 @@ Sufficient real RAM or banked RAM is needed to hold the kernel and user process 
 
 ## Linear Map
 
-Needs the hole code finishing and debugging as well as relocatable binaries. Could then probably support M68K if some of the 16bitisms were cleaned up. Given the core assumptions of the kernel probably not useful beyond Atari ST, Sinclair QL, Early Mac. In fact a RetroBSD port would probably be better even then. Not yet tested.
+This divides into two cases. Platforms with a linear addressable space (eg the 68000) and platforms with a linear segmented space (8086, Z180). The current Z180 ports use fixed banks and cheat somewhat.
+
+For the Z180 and 8086 case the hole needs code finishing and debugging as well as relocatable binaries.
+
+The flat linear map layer is under development and intended to handle 68000 and similar systems. Given the core assumptions of the kernel probably not useful beyond Atari ST, Sinclair QL, Early Mac.
 
 # Oddballs
 
@@ -73,7 +77,7 @@ Tandy COCO, Dragon64 etc. These have cartridge and system ROMs in a 32K bank plu
 
 ### Sinclair Spectrum 128K and +2 grey ('classic')
 
-The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. The cannot however be RAM as the R/W select line is not routed to the cartridge. Any port would probably need to use banked interface II cartridges and be extremely silly.
+The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. The cannot however be RAM as the R/W select line is not routed to the cartridge. Any port would probably need to use banked interface II cartridges, banking hacks to sdcc and be extremely silly.
 
 ### Sinclair Spectrum +2A/B and +3
 
