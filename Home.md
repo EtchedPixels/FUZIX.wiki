@@ -9,6 +9,8 @@ Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 out
 Core code builds with gcc 6809. No long long so would need some fiddling to get time_t right. Tools have been updated to include big-endina fs support but no userspace build yet. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
 ## 6811K0 etc
 Not yet scoped
+## 68000
+Core kernel builds in a mock up format. Various functions like fast memory block swapping code need to be written before progress can be made.
 ## TI99/4A
 This has a gcc that ought to work for the 99/4A and Geneve. The Geneve had 8 x 8K pages with flexible banking and hard disks etc. However the TI is a completely different instruction set to anything mainstream
 
@@ -17,6 +19,7 @@ This has a gcc that ought to work for the 99/4A and Geneve. The Geneve had 8 x 8
 - [SDCC 3.4.1](http://sdcc.sourceforge.net) (Z80) 
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
 - [CC65](http://cc65.github.io/cc65/) (6502), currentish git snapshot needed
+- GCC (68000)
 
 #Platforms
 ##Amstrad NC100
@@ -62,7 +65,7 @@ Sketching this out as a test case for "how small can we go". The PX-4plus has 12
 There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.nifty.com/takeda-toshiya/>
 
 ##MSX
-Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. MSX1 port has some experimental code to find disk ROMs but not yet any drivers for that or keyboard.
+Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. MSX2 port now has SD card, keyboard etc.
 
 ##MTX512
 Boots to full userspace under emulation.
@@ -88,10 +91,10 @@ The current Z180 based N8VEM 'DIY' kit board. For more information about N8VEM s
 
 Supported Components
 - IDE
+- SD card
 - Serial
 
 Unsupported Components
-- SD Card
 - ECB Bus
 
 ##P112 (Z180)
@@ -103,18 +106,18 @@ With 1MB RAM.
 Supported Components
 - G-IDE
 - Serial
+- Floppy
 
 Unsupported Components
 - All the rest
 
 ##SocZ80 (128MHz T80)
-The code is actually heavily built upon Will Sowerbutts port to SocZ80 but the SocZ80 bits have not been brought into line with the generic API so it does not currently run. On the TODO list to fix soon. Includes some useful support for modern things like SD card
+The code is actually heavily built upon Will Sowerbutts port to SocZ80 and Fuzix now runs on SocZ80.
 
 Supported components
-- USB virtual serial
+- USB virtual serial (with problems)
 - Real serial port
 - MMU (configured for 16K banking)
-- Serial port
 - RAM discs
 - SD card
 - Timer
@@ -158,24 +161,24 @@ There are multiple machines which allow only the low 32K to be banked (or have o
 cause this limit). Some of the code for this is now in BANK32 but it needs the proof of concept finishing. In particular the uarea stash must move depending upon the program size.
 
 - Microbee. Only the low 32K is banked, but some options to stuff things in add on ROM
-- N8VEM Mark 1 and Mark 2: Only the low 32K is banked (but there are *lots* of banks)
+- N8VEM Mark 1, Mark 2, Zeta: Only the low 32K is banked (but there are *lots* of banks), just usually no timers
 
 Other possible targets that appear sufficiently capable
 
 - ABC806
 - Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area)
+- Apple IIc/IIe (original Apple would need cc65 banking support writing)
 - Amstrad PCW16
+- Atari 800XL etc with memory expanders (needs cc65 banking support first)
 - C128+ in Z80 mode
 - Camputers Lynx
 - Coleco Adam
-- N8VEM Mark 4 (Z180)
 - Newbrain
 - Sam Coupe
 - Sinclair Spectrum +2A/3 (although the banking is quite awkward)
 - Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap) (see ZX128)
 - Sord M5
 - Some of the Sharp MZ systems as supported in MZIX. 
-- Tatung Einstein 256. This bizarre machine has 64K of RAM, and 192K of graphics RAM which is not directly CPU accessible but large chunks of which could be used for paging.
 - Later Thompson DCM series machines (mostly sold in France). This would be a difficult port due to the small banked memory window
 
 Probably a few others too.
