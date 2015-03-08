@@ -28,3 +28,5 @@ Split float versions of printf etc into a float lib that can be linked before li
 Stop crt0.s sucking in any of stdio
 
 Why is malloc so bloaty ?
+
+C11 support - partial
