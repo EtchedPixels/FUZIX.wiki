@@ -170,6 +170,7 @@ Other possible targets that appear sufficiently capable
 - Apple IIc/IIe (original Apple would need cc65 banking support writing)
 - Amstrad PCW16
 - Atari 800XL etc with memory expanders (needs cc65 banking support first)
+- BBC Plus/Master (very tight even with cc65 banked)
 - C128+ in Z80 mode
 - Camputers Lynx
 - Coleco Adam
@@ -180,6 +181,7 @@ Other possible targets that appear sufficiently capable
 - Sord M5
 - Some of the Sharp MZ systems as supported in MZIX. 
 - Later Thompson DCM series machines (mostly sold in France). This would be a difficult port due to the small banked memory window
+- Tandy MC10 with MCX128 expander (6803 - so would also need a compiler!)
 
 Probably a few others too.
 
