@@ -58,10 +58,3 @@ Then
 `exit`
 
 ## Notes
-
-stdio is currently not entirely well
-
-time is broken
-
-signals/alarm seems to be busted (probably kernel side)
-
