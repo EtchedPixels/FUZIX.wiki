@@ -2,11 +2,11 @@
 ## Z80
 Current development target. Supports Z80 and clones with banked memory and suitable I/O devices.
 ## Z180
-Supported using the banked model. The main gap is finishing off and testing the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers.
+Supported using the banked model. The main gap is finishing off and adding support for the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers.
 ## 6502
-Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model.
+Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model. The port runs sufficient for minimal user space development on the tgl6502.
 ## 6809
-Core code builds with gcc 6809. No long long so would need some fiddling to get time_t right. Tools have been updated to include big-endina fs support but no userspace build yet. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
+Builds with gcc 6809. Kernel for a test platform using xroar, and for a Dragon32 with NX memory expansion card. Userspace is fairly complete but a few apps don't work (notably /bin/sh). Standalone utilities understand how to drive big endian file systems. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
 ## 6811K0 etc
 Not yet scoped
 ## 68000
@@ -29,49 +29,48 @@ Supported components
 - LCD display panel
 - Banked memory (16K flexible banks)
 - Keyboard
-- Serial port (but not yet speed setting)
+- Serial port
 - PCMCIA port
 - Printer
+- Sound
 
 Unsupported
-- Sound
 - NMI (suspend/auto-poweroff)
 
 ##Amstrad NC200
 Runs entirely off PCMCIA memory card. Various things like power buttons to sort out
 
 Supported components
-- LCD display panel (but not yet with the right sized fonts so you'll need a magnifier)
+- LCD display panel (but not yet with the right sized fonts so you'll need a magnifier!)
 - Banked memory (16K flexible banks)
 - Keyboard
-- Serial port (but not yet speed setting)
+- Serial port
 - PCMCIA port
 - Printer
 
 Unsupported
-- Sound
 - Power button
 - Backlight control
 - Floppy drive
 
-
 ##Amstrad PCW8256/8512/9256/9512/...
 Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
-because.....). Root fs mounts but floppy driver seems to load wrong data once we step off track 0
+because.....). Gets to init but then various things break. Needs a considerable amount of rework now the basic boot to user space is functional.
 
 ##Epson PX-4plus
 Sketching this out as a test case for "how small can we go". The PX-4plus has 128(120?)K of I/O addressible RAMdisc, 64K of RAM and the ability to overlay a 32K ROM pod over 0x6000-0xBFFF. At the moment this port is just the basic bits fleshed out and compiled to see how the memory map would look and whether it would fit.
 
-There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.nifty.com/takeda-toshiya/>
+There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.nifty.com/takeda-toshiya/>. Runs nicely in Wine though.
 
 ##MSX
-Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. MSX2 port now has SD card, keyboard etc.
+Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. There is a rather more complete and useful MSX2 port with SD card, keyboard etc.
 
 ##MTX512
 Boots to full userspace under emulation.
 
 Supported Components
 - SDX/FDX 80 column display
+- 40 column VDP display
 - Keyboard
 - SDX floppy (not FDX)
 - Silicon disc
@@ -81,13 +80,12 @@ Unsupported Components
 - Sound
 - FDX floppy
 - Rememorizer
-- VDP based 40 column display (partially done)
 
 ##N8VEM Mark IV (Z180)
 
 The current Z180 based N8VEM 'DIY' kit board. For more information about N8VEM see http://n8vem-sbc.pbworks.com/w/page/4200908/FrontPage
 
-(The Mark1, Mark2 and Zeta are not currently supported)
+(The Mark1, Mark2 and Zeta v1 are not currently supported)
 
 Supported Components
 - IDE
@@ -135,13 +133,16 @@ Supported components
 - 128K base memory banks (no other expanders yet)
 - Floppy controller
 - WD1010 hard disk controller
-- Serial (untested)
+- Serial (speed setting needs work)
 - RTC at 0xB0-0xBF
+- High resolution graphics card
 
 Unsupported
 - Double sided disks
 - Single/double density detection
-- Radio Shack add on graphics card
+- Z180 and other extended memory bankers. These would be a nice one to add given programming information
+
+*NOTE*: You need a patched sdltrs to run this. The standard build has IRQ handling emulation errors and will not run Fuzix properly.
 
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
@@ -154,19 +155,33 @@ Supported components
 - Virtual Hard Disk J (swap)
 
 ##ZX128
-Sinclair Spectrum 128 and related platforms. See https://github.com/atsidaev/FUZIX/commits/master
+Sinclair Spectrum 128 and related platforms. Requires userspace binaries built for 0x8000 base not 0x0100 base.
+
+Supported components
+- Console/Keyboard
+- Interface 1 + Microdrive
+- Generic IDE interface
+
+Unsupported
+- Sound
+- Interface 1 serial and net
+- The various floppy interfaces
+- Spectranet, DivIDE extra memory, etc
+
 
 ## Other Targets
 There are multiple machines which allow only the low 32K to be banked (or have other effective rules that
 cause this limit). Some of the code for this is now in BANK32 but it needs the proof of concept finishing. In particular the uarea stash must move depending upon the program size.
 
 - Microbee. Only the low 32K is banked, but some options to stuff things in add on ROM
-- N8VEM Mark 1, Mark 2, Zeta: Only the low 32K is banked (but there are *lots* of banks), just usually no timers
+
+- N8VEM Mark 1, Mark 2, Zeta v1: Only the low 32K is banked (but there are *lots* of banks), just usually no timers
 
 Other possible targets that appear sufficiently capable
 
 - ABC806
-- Amstrad CPC series (would really need SDCC's linker to be fixed to support generating banked 16K targets for the ROM area)
+
+- Amstrad CPC series (using banked ROM for the OS)
 - Apple IIc/IIe (original Apple would need cc65 banking support writing)
 - Amstrad PCW16
 - Atari 800XL etc with memory expanders (needs cc65 banking support first)
