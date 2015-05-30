@@ -9,7 +9,7 @@ Please add any you find to the list and guess a rough priority ordering
 - termlib _hard_
 - curses (minimal at least)
 - locale (even if only C locale actually is supported) - wrap strcmp as strcoll(), nopping strxfrm etc
-- dbm _nopping wrappers are easy, hard work needed for real locales_
+- dbm
 - define `_unlocked` versions of stdio as the usual ones (no threads...)   _easy_
 - getmntent etc
 - getfsent/getfstype etc
