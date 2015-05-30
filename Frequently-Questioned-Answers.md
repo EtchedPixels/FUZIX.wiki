@@ -29,7 +29,7 @@ The kernel can poll the serial lines but that may involve using a fast (eg 1KHz+
 
 # What about bitbanged serial ports
 
-I'm terribly sorry for you 8)
+I'm terribly sorry for you 8) If you have pure bitbanging you can probably use them for output only. If you have a fast timer and interrupt for bit edges you may be fine, but you probably need a separate high priority interrupt for it. 6809 with FIR is probably going to cope ok.
 
 # Can I run this on a PIC/Atmel/etc
 
