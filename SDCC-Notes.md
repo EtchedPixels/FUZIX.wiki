@@ -33,13 +33,13 @@ SDCC generates *very* good int code for the most part, as good as can be expecte
 
 The kernel code therefore tries to use uints when it can and to move things into uint as soon as possible. It's also not hot on some optimisations so replace
 
-'       uint32_t n;'
-'       if (n & 0x1ff) { ...'
+`       uint32_t n;`
+`       if (n & 0x1ff) { ...`
 
 with
 
-'       uint32_t n;'
-'       if (((uint16_t)n) & 0x1ff) { ...'
+`       uint32_t n;`
+`       if (((uint16_t)n) & 0x1ff) { ...`
 
 
 
