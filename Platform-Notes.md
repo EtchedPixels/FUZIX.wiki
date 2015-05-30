@@ -2,13 +2,11 @@
 
 ## Z80
 
-Current development platform. Boots to userspace and runs applications although far from stable.
+Current development platform. Boots to userspace and runs applications.
 
 ## 6809
 
-Test code replaces the ROM images for the xroar Dragon64 emulator and gets to the point of wanting to mount a file system. Support should work for single memory bank systems, MMU style and also SAM style with no common RAM (ick).
-
-Standalone tools have been updated to support both big and little endian file systems and the kernel can mount and being file system processing. The usermode library and tools have yet to be re-targetted to gcc 6809.
+Big endian development platform. Boots to userspace and runs applications.
 
 ## 650x
 
@@ -37,9 +35,9 @@ This works like a 32K banked system but the upper chunks of "large" programs are
 
 Common on 6502 boxes in particular. Good model for single process, large memory, useless model for multi-process. In the simple case this is not supported because you really want 32K of program memory.
 
-In the case where you have only 16K bankable memory but have either a 6809 CPU (where the kernel fits in 32K including data if you squeeze hard) or some other banking option (eg MSX1 cartridge ROM of the OS), then it becomes more practical and larger programs can lazy copy from a 16K bank into a common block for the other half of the 32K (and also run banked with their own common in theory).
+In the case where you have only 16K bankable memory but have either a 6809 CPU (where the kernel fits in 32K including data if you squeeze hard) or some other banking option (eg ZX Spectrum128, MSX1 cartridge ROM of the OS), then it becomes more practical and larger programs can lazy copy from a 16K bank into a common block for the other half of the 32K (and also run banked with their own common in theory).
 
-Thus it should be possible to support the Spectrum 128K using a banked interface 2 cartridge. Some other platforms may work if they also have switchable ROM/RAM mappings and you can put the core kernel into ROM as the kernel requirements for RAM are under 10K.
+Implemented, but not yet working reliably when swapping , on the ZX Spectrum 128K
 
 ## External Memory Banks Accessed By I/O
 
@@ -51,7 +49,7 @@ Sufficient real RAM or banked RAM is needed to hold the kernel and user process 
 
 This divides into two cases. Platforms with a linear addressable space (eg the 68000) and platforms with a linear segmented space (8086, Z180). The current Z180 ports use fixed banks and cheat somewhat.
 
-For the Z180 and 8086 case the hole needs code finishing and debugging as well as relocatable binaries.
+For the Z180 and 8086 case the hole needs code finishing and debugging as well as relocatable binaries. Z180 currently uses fixed sized banks, and 8086 could do likewise in the short term if needed and anyone cared.
 
 The flat linear map layer is under development and intended to handle 68000 and similar systems. Given the core assumptions of the kernel probably not useful beyond Atari ST, Sinclair QL, Early Mac.
 
@@ -77,7 +75,7 @@ Tandy COCO, Dragon64 etc. These have cartridge and system ROMs in a 32K bank plu
 
 ### Sinclair Spectrum 128K and +2 grey ('classic')
 
-The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. The cannot however be RAM as the R/W select line is not routed to the cartridge. Any port would probably need to use banked interface II cartridges, banking hacks to sdcc and be extremely silly.
+The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. The cannot however be RAM as the R/W select line is not routed to the cartridge. Requires a banked SDCC setup and is currently rather silly.
 
 ### Sinclair Spectrum +2A/B and +3
 
