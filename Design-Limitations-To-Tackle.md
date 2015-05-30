@@ -1,7 +1,3 @@
-# Stacks
-
-FUZIX inherits the UZI model of a per task interrupt stack. It would be far better to have a single interrupt stack in many cases. That cleans up many of the return paths but requires significant changes to the interrupt return paths and scheduling as we will task switch between processes in user space from the timer interrupt.
-
 # Swapping
 
 Because swap in occurs in the process context and the process may switch in during an interrupt we may do the swap in entirely with interrupts off. As our I/O subsystem is polled and many controllers have to disable interrupts anyway this is far less of an issue than on bigger systems. Fixing it probably requires fixing the
@@ -13,7 +9,9 @@ in use.
 
 # User and Kernel Contexts Are, In Places, Confused
 
-Signal return in particular, both off the back of a syscall and off interrupt returns is a sort of hybrid space. It doesn't matter that much currently as the processors don't have that distinction (other than being a pain to debug) but will matter in order to sort processors like the 68008
+Signal return in particular, both off the back of a syscall and off interrupt returns is a sort of hybrid space. It doesn't matter that much currently as the processors don't have that distinction (other than being a pain to debug) but will matter in order to sort processors like the 68008.
+
+Now mostly sorted for Z80 as a reference at least.
 
 # Scheduling
 
