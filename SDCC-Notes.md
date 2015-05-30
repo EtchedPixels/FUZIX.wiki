@@ -21,7 +21,7 @@ Pathalogical cases include things like
 `    return "Hello"+n;`
 `}`
 
-which generates a 16bit load, an add and a ret on some other compilers but a small essay on SDCC.
+which generates a 16bit load, an add and a ret on some other compilers but a small essay on SDCC. SDCC is getting some experimental register based calling support. Testing suggests it's going to help on size in some situations. However it's not yet reliable enough to enable.
 
 Arguments being passed down long chains may want to be put in the udata.
 
@@ -31,7 +31,17 @@ Combined with the register pressure due to the lack of effective use of the alte
 
 SDCC generates *very* good int code for the most part, as good as can be expected long long code, and absolutely dire long code. In particular rather than using the alternate register pairs for 32bit (eg HL and HL') it only tries to use DEHL meaning any long using code gives the compiler register constipation.
 
-The kernel code therefore tries to use ints when it can and to move things into int as soon as possible.
+The kernel code therefore tries to use uints when it can and to move things into uint as soon as possible. It's also not hot on some optimisations so replace
+
+'       uint32_t n;'
+'       if (n & 0x1ff) { ...'
+
+with
+
+'       uint32_t n;'
+'       if (((uint16_t)n) & 0x1ff) { ...'
+
+
 
 ### Signed v Unsigned
 
@@ -42,6 +52,8 @@ Z80 is better at unsigned. The kernel tries to use unsigned where it can. 6502 i
 It's common in C to write  "while (x < some-expression)", and call functions in the loop. In most cases this forces the compiler to recompute expression each time around the loop as it can't prove it has not changed. On modern processors who cares, but something like shifting a long right 9 bits produces horrible results on SDCC. If it can be computed once assign the expression and compare with a variable.
 
 SDCC can't easily go round packing structures to nice sizes. The Z80 has no multiplier so try and keep power of two sizes, or easy to compute ones (eg 24 bytes). The lower the number of 1 bits in the multiplier the better.
+
+SDCC often generates better code if you compute a static pointer to the end of an array and compare the pointer to the end, rather than keeping an additional counter.
 
 ### Bugs
 
@@ -71,9 +83,7 @@ LD (HL), #0
 
   There are enough of them in the Fuzix binary that it would be really nice to get that specific ugly fixed
 
-- Finish banking support. It would be nice to just generate something like RST n address instead of CALL address for the various banks and then do stack frobbing (or if we had arguments in registers we'd not need
-to do much of the latter). With banking we could put CODE1, CODE2 into two 16K banks and probably put all the
-initialisation, discard and data to copy into RAM in a third (eg Amstrad ROM or Spectrum cartridge)
+- Finish banking support. Right now it works but its real hack at the linker end of things. The compiler side seems fine, other than needing perhaps a better way to describe bank relations.
 
 - Arguments by register in DE, BC (as Hitech does) (or DE'DE BC'BC) with returns in HL, HL'HL
 
