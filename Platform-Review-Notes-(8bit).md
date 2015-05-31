@@ -32,6 +32,8 @@ In Z80 mode this acts much like a normal 128K Z80 platform except that several i
 
 6502 mode is a different matter. Possibly it will make sense to flip a few routines into 6502 mode where there is a speed benefit. 6502 applications and Z80 kernel would be an amusing drunken hack.
 
+Priority: Medium
+
 ## Microbee
 
 The Microbee systems use mostly standard components including 6845 video. The memory is basically 32K banked, 32K fixed (the screen can be mapped differently, and there are some ROM mappings). Some of the video arrangements are odd. Keyboard scanning on older machines is quite unique and uses the 6845 light pen input.
