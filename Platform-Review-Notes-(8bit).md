@@ -90,7 +90,7 @@ Unfortunately the lower 32K consists of ROM banks so the kernel would pretty muc
 
 ## Zeta Mark 1
 
-This ha no timer interrupt. It could however support single tasking mode easily enough and in theory it has an RTC and serial interrupts with a serial TX FIFO so keeping it sending NUL's would allow a timer tick calibrated with the RTC and probably ok with most terminals
+This has no timer interrupt. It could however support single tasking mode easily enough and in theory it has an RTC and serial interrupts with a serial TX FIFO so keeping it sending NUL's would allow a timer tick calibrated with the RTC and probably ok with most terminals
 
 # Platforms That Don't Appear To Be Supportable Although They Have The Resources
 
