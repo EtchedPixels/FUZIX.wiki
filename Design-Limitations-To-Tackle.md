@@ -1,11 +1,11 @@
 # Swapping
 
 Because swap in occurs in the process context and the process may switch in during an interrupt we may do the swap in entirely with interrupts off. As our I/O subsystem is polled and many controllers have to disable interrupts anyway this is far less of an issue than on bigger systems. Fixing it probably requires fixing the
-IRQ return path logic.
+IRQ return path logic. (IRQ return path and IRQ stacks fixed, testing swap fixes for the non single process in memory case - the single process case needs fork() dealing with as well)
 
-It is also very hard to write a swap driver for a banked memory box because execution is occuring on the stack of the departing process. In order to write the new process into memory it is necessary to write to the
+It is also very hard to write a swap driver for a banked memory box because execution is occurring on the stack of the departing process. In order to write the new process into memory it is necessary to write to the
 top bank of the new process. To do that requires switching banks which means switching out the stack that is
-in use.
+in use. (some infrastructure added, not yet all wired up and tested)
 
 # User and Kernel Contexts Are, In Places, Confused
 
