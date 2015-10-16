@@ -13,7 +13,7 @@ The TODO List
 - Combine them in 32K banking mode with support for map_page_low + bounce buffer to get a common tricks.s,
   and for a 32K banked generic usercopy
 - Relocatable binary format
-- Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS
+- Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS, and interleaved maps as in 8086 Unix platforms.
 - "Shared" library support and maybe RLE compressed binaries. Shared in the sense of disk saving not memory
 - bogomips 8)
 - Report CPU type (Z80/Z180/T80 etc)
@@ -38,11 +38,11 @@ The TODO List
 fpathconf(*), fstatfs(*), getdents (internal)(*), getgroups,
 pathconf(*), plock, poll, setgroups, setpgid, setsid, sigaction, sigold,
 sigignore sigpause, sigpending, sigprocmask, sigrelse, sigset, sigsuspend
-statfs, sysconf, sysfs, sysi86, uadmin(swapctl etc), ustat(obsolete). what can we do in userspace - quite a lot looks puntable given just an fs type field back from kernel  (* = userspace via helper)
+statfs, sysconf, sysfs, sysi86, ustat(obsolete). what can we do in userspace - quite a lot looks puntable given just an fs type field back from kernel  (* = userspace via helper)
 - Select/poll
 - TCP/IP
 - Core dumps
 - Add a stack overflow sentinel and kill
-- BSD process groups could be added (want to kick out interrupt stacks first)
+- BSD process groups could be added
 - Bankable userspace processes ?
 - Support for an out of kernel space secondary cache (as in ELKS - eg to use C128 RBU space to back fd)
