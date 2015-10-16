@@ -85,11 +85,11 @@ LD (HL), #0
 
 - Finish banking support. Right now it works but its real hack at the linker end of things. The compiler side seems fine, other than needing perhaps a better way to describe bank relations.
 
-- Arguments by register in DE, BC (as Hitech does) (or DE'DE BC'BC) with returns in HL, HL'HL
+- Arguments by register in DE, BC (as Hitech does) (or DE'DE BC'BC) with returns in HL, HL'HL. SDCC 3.5.1 has some experimental __fastcall__ in HL stuff but it's not yet stable enough.
 
 - Use alternate register set for the high half of 32bit values
 
-- A common sequence eliminator at the link level - identify common blocks of code that are not jumped into and which have the stack balanced, and then replace them with call/ret sequences (See for example O88 for DeSmet 8086 C)
+- A common sequence eliminator at the link level - identify common blocks of code that are not jumped into and which have the stack balanced, and then replace them with call/ret sequences.
 
 - Relocatable binary support (needs linker changes)
 
