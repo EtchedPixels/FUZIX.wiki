@@ -53,17 +53,17 @@ It's common in C to write  "while (x < some-expression)", and call functions in 
 
 SDCC can't easily go round packing structures to nice sizes. The Z80 has no multiplier so try and keep power of two sizes, or easy to compute ones (eg 24 bytes). The lower the number of 1 bits in the multiplier the better.
 
-SDCC often generates better code if you compute a static pointer to the end of an array and compare the pointer to the end, rather than keeping an additional counter.
+SDCC often generates better code if you compute a static pointer to the end of an array and compare the pointer to the end, rather than keeping an additional counter. The same seems to work well with gcc 6809.
 
 ### Bugs
 
 - conditions on variable declared as an I/O port sometimes access it twice. This is supposed to be fixed in 3.4 but the code keeps workarounds, in part because it is all to easy to accidentally write code forgetting it's accessing an I/O port
 
-- ignoring the return of a long long function causes the compiler to explode. Fixed in the SDCC git tree. The utilities always use t = time(NULL) not time(&t) to avoid this
+- ignoring the return of a long long function causes the compiler to explode. Fixed in the SDCC 3.4. The utilities always use t = time(NULL) not time(&t) to avoid this
 
-- signed mod of a long long reports a missing helper function. Fixed in the SDCC git tree, and you can pull the function out of it and use it in 3.4. Ideally we'd clean up the time code not to do an expensive modulo 64bit
+- signed mod of a long long reports a missing helper function. Fixed in the SDCC 3.4 tree, and you can pull the function out of it and use it in 3.4. Ideally we'd clean up the time code not to do an expensive modulo 64bit
 
-- assigning 1 << n to an I/O port causes the compiler to fail. Workaround - assign it to a temporary register, call a dummy function, then assign the dummy (or use out explicitly). Fixed in git
+- assigning 1 << n to an I/O port causes the compiler to fail. Workaround - assign it to a temporary register, call a dummy function, then assign the dummy (or use out explicitly). Fixed in sdcc 3.5
 
 - SDCC __interrupt generates irq entry/exit logic that is only safe on the CMOS Z80 processor. On an NMOS box it may corrupt the IRQ status. FUZIX uses its own IRQ on/off/restore functionality which avoids this.
 
@@ -91,4 +91,6 @@ LD (HL), #0
 
 - A common sequence eliminator at the link level - identify common blocks of code that are not jumped into and which have the stack balanced, and then replace them with call/ret sequences (See for example O88 for DeSmet 8086 C)
 
+- Relocatable binary support (needs linker changes)
 
+- Some extra peephole rules so on suitable platforms we can put the call at the start of many functions into an RST.
