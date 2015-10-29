@@ -56,11 +56,11 @@ Lot of documentation gaps, and a rather awkward 32Kish banking system. The 32K/3
 
 Priority: High (in order to get 32K/32K supported and debugged)
 
-## Tandy COCO 3
+## Tandy COCO 2
 
-These systems support a lot of memory, a sophisticated MMU and decent video and I/O options. There may be a benefit in supporting an 8K page mode rather than 16K pages as we do now, but otherwise no core changes should be required. Biggest problem is probably that gcc 6809 needs someone to love it, and preferably for the COCO3 to add some proper 6309 support. Note that the COCO2 with NX32 board ought to be supportable by the Dragon port. The classic internal memory expansion with a second SAM would need it's own port.
+The COCO2 with NX32 board ought to be supportable by the Dragon port. The classic internal memory expansion with a second SAM would need it's own port.
 
-Priority: High
+Priority: Medium
 
 # Platforms That Would Be Extremely Silly
 
