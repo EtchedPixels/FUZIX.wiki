@@ -6,20 +6,22 @@ Supported using the banked model. The main gap is finishing off and adding suppo
 ## 6502
 Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model. The port runs sufficient for minimal user space development on the tgl6502.
 ## 6809
-Builds with gcc 6809. Kernel for a test platform using xroar, and for a Dragon32 with NX memory expansion card. Userspace is fairly complete but a few apps don't work (notably /bin/sh). Standalone utilities understand how to drive big endian file systems. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
+Builds with gcc 6809. Kernel for a test platform using xroar, for COCO3 and for a Dragon32 with NX memory expansion card. Userspace is fairly complete. Standalone utilities understand how to drive big endian file systems. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
+## MSP430
+Working port with userspace and shell. Very tight on memory
 ## 6811K0 etc
-Not yet scoped
+Core kernel code built, currently putting together a 68HC811 board and developing the boot ROM for it.
 ## 68000
 Core kernel builds in a mock up format. Various functions like fast memory block swapping code need to be written before progress can be made.
-## TI99/4A
-This has a gcc that ought to work for the 99/4A and Geneve. The Geneve had 8 x 8K pages with flexible banking and hard disks etc. However the TI is a completely different instruction set to anything mainstream
-
+## 8086
+Core code builds with bcc toolchain, no actual porting work done yet.
 
 #Compilers
 - [SDCC 3.4.1](http://sdcc.sourceforge.net) (Z80) 
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
 - [CC65](http://cc65.github.io/cc65/) (6502), currentish git snapshot needed
-- GCC (68000)
+- GCC (68000, MSP430, 68HC11)
+- bcc (8086)
 
 #Platforms
 ##Amstrad NC100
@@ -93,7 +95,7 @@ Supported Components
 - Serial
 
 Unsupported Components
-- ECB Bus
+- ECB Bus (except PropIO)
 
 ##P112 (Z180)
 
