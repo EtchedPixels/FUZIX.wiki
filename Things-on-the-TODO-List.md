@@ -1,5 +1,5 @@
 Known Performance Easy Wins
-- Optimised usermem copiers, at least for the usual "yes both ends in the same page" case
+- Optimised usermem copiers, at least for the usual "yes both ends in the same page" case (Done for COCO3)
 - Replace the compressor in single user mode with one in asm
 - Support vfork()
 
@@ -36,7 +36,7 @@ The TODO List
 - UMZIX has a neat "make anything" function unifying a lot of the creation logic
 - Missing from System 5 equivalence (ignoring streams and sys5 ipc)
 fpathconf(*), fstatfs(*), getdents (internal)(*), getgroups,
-pathconf(*), plock, poll, setgroups, setpgid, setsid, sigaction, sigold,
+pathconf(*), plock, poll, setgroups, sigaction, sighold,
 sigignore sigpause, sigpending, sigprocmask, sigrelse, sigset, sigsuspend
 statfs, sysconf, sysfs, sysi86, ustat(obsolete). what can we do in userspace - quite a lot looks puntable given just an fs type field back from kernel  (* = userspace via helper)
 - Select/poll
