@@ -93,4 +93,3 @@ LD (HL), #0
 
 - Relocatable binary support (needs linker changes)
 
-- Some extra peephole rules so on suitable platforms we can put the call at the start of many functions into an RST.
