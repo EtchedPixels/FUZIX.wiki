@@ -38,11 +38,9 @@ The TODO List
 fpathconf(*), fstatfs(*), getdents (internal)(*), getgroups,
 pathconf(*), plock, poll, setgroups, sigaction, sighold,
 sigignore sigpause, sigpending, sigprocmask, sigrelse, sigset, sigsuspend
-statfs, sysconf, sysfs, sysi86, ustat(obsolete). what can we do in userspace - quite a lot looks puntable given just an fs type field back from kernel  (* = userspace via helper)
+statfs, sysconf(*), sysfs, sysi86, ustat(obsolete). what can we do in userspace - quite a lot looks puntable given just an fs type field back from kernel  (* = userspace via helper)
 - Select/poll
 - TCP/IP
-- Core dumps
 - Add a stack overflow sentinel and kill
-- BSD process groups could be added
 - Bankable userspace processes ?
 - Support for an out of kernel space secondary cache (as in ELKS - eg to use C128 RBU space to back fd)
