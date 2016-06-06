@@ -88,6 +88,15 @@ This is not quite the same hardware as the Amstrad NC100. In particular it doesn
 
 Unfortunately the lower 32K consists of ROM banks so the kernel would pretty much have to be on a ROM cartridge so you'd have to make an IC card flash cartridge or similar and use a 128K RAM in the system to provide 3 process banks and kernel data. The rest would need to use serial floppy.
 
+## Thomson MO/TO series
+
+The bigger systems in this range have a lot of memory and a considerable number of peripherals suitable for storage. The main problem is the memory subsystem.
+There are two 16K windows to access the RAM banks at 0000-3FFF and A000-DFFF. High space (E000-FFFF) is I/O and ROM. The remaining space is split between a fixed 16K of RAM (6000-9FFF) and two 8K pages at 4000-5FFF. Unless the kernel can be made to fit in 24K, this would require banked 6809 code, which gcc doesn't support in the way we need. The video framebuffer can be moved to bank 2 or 3, getting it out of the central memory space.
+
+Another problem is that the system ROMs are hardwired in the high space, making it impossible to directly handle interrupts (they jump to some ROM code, which does some processing before calling an user routine in RAM). The only way around this would be to replace the ROM inside the machine, which is what the OS/9 for Thomson project went with.
+
+The MO6 has a different memory map, but the same problems.
+
 ## Zeta Mark 1
 
 This has no timer interrupt. It could however support single tasking mode easily enough and in theory it has an RTC and serial interrupts with a serial TX FIFO so keeping it sending NUL's would allow a timer tick calibrated with the RTC and probably ok with most terminals
@@ -110,7 +119,3 @@ This has no timer. Might be usable in single user mode. (Could be supported fair
 ## Tatung Einstein 256
 
 The machine has 192K attached to the graphics chip and only 64K to the CPU. It's probably sufficient to run the original UZI but not FUZIX as we need genuinely banked memory.
-
-## Thompson MO series
-
-The bigger systems in this range have a lot of memory and a considerable number of peripherals suitable for storage. The main problem is the memory subsystem. The low 16K is ROM, and only the 16K window between 0xA000 and 0xDFFF is banked. High space is I/O, and then there is video to fit. That leaves us with 16K of fixed RAM and a 16K window of RAM. Even if the OS could be put in cartridge (so banking in the low 16K) it would be very tight. Some systems seem to be able to unmap the ROM over the low 16K which might move it from impossible to very silly. This would still need banked 6809 code which gcc doesn't support in the way we need.
