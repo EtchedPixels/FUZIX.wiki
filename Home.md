@@ -4,23 +4,25 @@ Current development target. Supports Z80 and clones with banked memory and suita
 ## Z180
 Supported using the banked model. The main gap is finishing off and adding support for the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers.
 ## 6502
-Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model. The port runs sufficient for minimal user space development on the tgl6502.
+Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model. The port runs sufficient for minimal user space development on the tgl6502 but the compiler limitations hinder a full user space.
 ## 6809
-Builds with gcc 6809. Kernel for a test platform using xroar, for COCO3 and for a Dragon32 with NX memory expansion card. Userspace is fairly complete. Standalone utilities understand how to drive big endian file systems. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
+Builds with gcc 6809. Kernel for a test platform using xroar, for COCO3 and for a Dragon32 with NX memory expansion card along with several other systems. Userspace is fairly complete. Standalone utilities understand how to drive big endian file systems. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
 ## MSP430
-Working port with userspace and shell. Very tight on memory
+Somewhat bitrotted port with userspace and shell. Very tight on memory
 ## 6811K0 etc
 Core kernel code built, currently putting together a 68HC811 board and developing the boot ROM for it.
 ## 68000
-Core kernel builds in a mock up format. Various functions like fast memory block swapping code need to be written before progress can be made.
+Currently supports single process in memory models aimed at low end SBC platforms. Able to fit under 64K and run protected on platforms that can be jumpered for low 64K protection, and makes proper use of user and supervisor modes. Work in progress to support banked, MMU and eventually 'fake MMU' setups.
 ## 8086
 Core code builds with bcc toolchain, no actual porting work done yet.
+## PDP/11
+Core code builds with gcc and some of the minimal asm bits sketched out.
 
 #Compilers
-- [SDCC 3.4.1](http://sdcc.sourceforge.net) (Z80) 
+- [SDCC 3.6](http://sdcc.sourceforge.net) (Z80) 
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
 - [CC65](http://cc65.github.io/cc65/) (6502), currentish git snapshot needed
-- GCC (68000, MSP430, 68HC11)
+- GCC (68000, MSP430, 68HC11, PDP-11)
 - bcc (8086)
 
 #Platforms
@@ -58,6 +60,9 @@ Unsupported
 ##Amstrad PCW8256/8512/9256/9512/...
 Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
 because.....). Gets to init but then various things break. Needs a considerable amount of rework now the basic boot to user space is functional.
+
+##Dragon NX-32
+Dragon with the Spinx memory board and a suitable disk controller (drivewire works but is a bit slow). Very well developed port with good hardware support.
 
 ##Epson PX-4plus
 Sketching this out as a test case for "how small can we go". The PX-4plus has 128(120?)K of I/O addressible RAMdisc, 64K of RAM and the ability to overlay a 32K ROM pod over 0x6000-0xBFFF. At the moment this port is just the basic bits fleshed out and compiled to see how the memory map would look and whether it would fit.
@@ -126,6 +131,12 @@ Unsupported
 - Serial speed setting with newer FPGA firmware
 - Flash memory interface
 - Ethernet on newer FPGA firmware
+
+##Tandy COCO2
+In progress port for a machine with 64K RAM, cartridge and an IDE interface.
+
+#Tandy COCO3
+Main 6809 platform, supports level 2 (job control, networking), drivewire, IDE etc
 
 ##Tandy TRS80 Model 4/4P
 Boots to full userspace under emulation (sdltrs). As there is only 128K of RAM swap is fairly essential.
@@ -201,104 +212,6 @@ Other possible targets that appear sufficiently capable
 - Tandy MC10 with MCX128 expander (6803 - so would also need a compiler!)
 
 Probably a few others too.
-
-#System Calls
-The following calls are implemented
-- _exit
-- open (3 argument)
-- close
-- rename
-- mknod
-- link
-- unlink
-- read
-- write
-- lseek
-- chdir
-- sync
-- access
-- chmod
-- chown
-- stat
-- fstat
-- dup
-- getpid
-- getppid
-- getuid
-- umask
-- _getfsys
-- execve
-- _getdirent (internals for readdir)
-- setuid
-- setgid
-- time
-- stime
-- ioctl
-- brk
-- sbrk
-- fork
-- mount (no r/o mount yet)
-- umount
-- signal (not all SYS5 signalling yet supported correctly)
-- dup2
-- pause (including timed pause)
-- alarm
-- kill
-- pipe
-- getgid
-- times
-- utime
-- geteuid
-- getegid
-- chroot
-- fcntl
-- fchdir
-- fchmod
-- fchown
-- mkdir
-- rmdir
-- setpgrp (SYS5 style)
-- _uname (uname bits plus sysconf bits)
-- waitpid
-- uadmin (SYS5 style reboot etc)
-- nice
-- _sigdisp (sighold, sigrelse)
-- flock
-- getpgrp
-
-#Signals
-- SIGHUP (minimally implemented for tty hangup)
-- SIGINT
-- SIGQUIT
-- SIGILL (not supported by most processors)
-- SIGTRAP (not supported by most processors)
-- SIGABRT/SIGIOT
-- SIGBUS (used to signal NULL scribbles)
-- SIGFPE (C library support for divison by zero)
-- SIGKILL
-- SIGUSR1
-- SIGSEGV (not supported by processors so used to signal NULL call/jumps)
-- SIGUSR2
-- SIGPIPE
-- SIGALRM
-- SIGTERM
-- SIGSTKFLT (not supported by any processors yet)
-- SIGCHLD (*not yet implemented*)
-- SIGCONT
-- SIGSTOP (*not yet implemented*)
-- SIGTSTP (*not yet implemented*)
-- SIGTTIN (not implemented)
-- SIGTTOU (not implemented)
-- SIGURG (not yet used for anything)
-- SIGXCPU (not implemented)
-- SIGXFSZ (not implemented)
-- SIGVTALRM (not supported)
-- SIGPROF (not supported)
-- SIGWINCH (no GUI yet)
-- SIGIO (not supported)
-- SIGPWR (not supported yet, will be relevant to things like NC100/200)
-- SIGSYS
-
 
 
 #File System
