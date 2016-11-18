@@ -17,7 +17,7 @@ This assumes the kernel itself is ROMmed. If not add the kernel code (24-30K 680
 
 # Will it run on a 32bit processor
 
-Right now no. It has some 16bitisms in it but they are fixable given a suitable target
+Yes this was sorted for the 68000 - although it makes little sense to run Fuzix on a machine much bigger than that because it's not designed to scale to huge memory systems.
 
 # Do I need a timer interrupt
 
