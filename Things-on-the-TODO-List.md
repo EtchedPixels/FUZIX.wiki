@@ -6,9 +6,7 @@ Known Performance Easy Wins
 The TODO List
 
 - Much debugging
-- Stabilize libc
-- Make fcc a useful tool for wrapping sdcc
-- Implement a map_page_low map_page_high helper pair so that we can have generic tricks.s code for 16K banking (using them for the fork bank copy). 
+- Implement a map_page_low map_page_high helper pair so that we can have generic tricks.s code for 16K banking (using them for the fork bank copy). (Half way there)
 - Implement paging stubs for 32K banking that flip user<->kernel and stack while fliping the full address space
 - Combine them in 32K banking mode with support for map_page_low + bounce buffer to get a common tricks.s,
   and for a 32K banked generic usercopy
@@ -17,7 +15,6 @@ The TODO List
 - "Shared" library support and maybe RLE compressed binaries. Shared in the sense of disk saving not memory
 - bogomips 8)
 - Report CPU type (Z80/Z180/T80 etc)
-- Finish SYS5 signal interfaces (SIGSTOP handling, SIGCHLD etc)
 - Finish post 2038 support (rework superblock bias field and propogate into inodes)
 - UZIX has a clever space saving merge of chown/chmod
 - UZIX symbolic links
@@ -39,8 +36,8 @@ fpathconf(*), fstatfs(*), getdents (internal)(*), getgroups,
 pathconf(*), plock, poll, setgroups, sigaction, sighold,
 sigignore sigpause, sigpending, sigprocmask, sigrelse, sigset, sigsuspend
 statfs, sysconf(*), sysfs, sysi86, ustat(obsolete). what can we do in userspace - quite a lot looks puntable given just an fs type field back from kernel  (* = userspace via helper)
-- Select/poll
-- TCP/IP
+- Select/poll (in progress)
+- TCP/IP (in progress)
 - Add a stack overflow sentinel and kill
 - Bankable userspace processes ?
 - Support for an out of kernel space secondary cache (as in ELKS - eg to use C128 RBU space to back fd)
