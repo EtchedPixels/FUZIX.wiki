@@ -56,12 +56,6 @@ Lot of documentation gaps, and a rather awkward 32Kish banking system. The 32K/3
 
 Priority: High (in order to get 32K/32K supported and debugged)
 
-## Tandy COCO 2
-
-The COCO2 with NX32 board ought to be supportable by the Dragon port. The classic internal memory expansion with a second SAM would need it's own port.
-
-Priority: Medium
-
 # Platforms That Would Be Extremely Silly
 
 ## PDP 15
