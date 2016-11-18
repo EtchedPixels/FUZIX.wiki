@@ -7,12 +7,6 @@ It is also very hard to write a swap driver for a banked memory box because exec
 top bank of the new process. To do that requires switching banks which means switching out the stack that is
 in use. (some infrastructure added, not yet all wired up and tested)
 
-# User and Kernel Contexts Are, In Places, Confused
-
-Signal return in particular, both off the back of a syscall and off interrupt returns is a sort of hybrid space. It doesn't matter that much currently as the processors don't have that distinction (other than being a pain to debug) but will matter in order to sort processors like the 68008.
-
-Now mostly sorted for Z80 and 6809 at least.
-
 # Scheduling
 
 The task scheduling is overly simplistic. It needs to make a decision very fast on a slow processor. It also needs to minimise the switch rate. The current algorithm is to run niced processes for less time, which has exactly the wrong effect in terms of switch rate. This makes it the wrong lever to punish CPU bound tasks but at the same time we don't want to keep pre-empting and we *absolutely* cannot afford to do so when swapping is involved
