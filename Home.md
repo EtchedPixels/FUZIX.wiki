@@ -1,12 +1,12 @@
 #Architectures
 ## Z80
-Current development target. Supports Z80 and clones with banked memory and suitable I/O devices.
+The Z80 codebase supports multiple different retro and hobbyist Z80 platforms. A good minimum configuration is about 96K of RAM plus a hard disk. Banking of some kind is needed for the Z80 port. The linker has been modified so that the kernel can reside in multiple 16K banks at the same address in order to suit platforms like the Spectrum 128K. The Z80 code supports fixed banks with a common area, 16K banks, with single and multiple processes in memory. The kernel uses no undocumented instructions but the SDCC floating point libraries do, however these work fine with Z180 and Z80 FPGA clones. IEEE doubles are not supported but act instead as floats.
 ## Z180
-Supported using the banked model. The main gap is finishing off and adding support for the (ex ELKS) hole based memory allocator for the Z180 style base/limit registers.
+Supported using the banked model and the Z80 codebase. Better memory management might be possible with some kind of base/limit memory allocator (perhaps steal the ELKS one), but the current supported platforms tend to have 512K+ memory so it's a non issue at this point.
 ## 6502
-Core code builds with cc65 (git snapshot). It's larger than the Z80 and 6809 output and it's not clear how practical a 6502 port would ever be given the 6502 limits on stack and zero pages. Disk based single resident certainly ought to be doable however given enough RAM - Superpet perhaps ! To do this properly needs either a system with movable zero pages (Commodore 128 style) or one with 64K crude banks (eg 6509). Straight 6502 with banking ought to be sufficient for a disk swapping model. The port runs sufficient for minimal user space development on the tgl6502 but the compiler limitations hinder a full user space.
+The 6502 port now runs on the tgl6502 (somewhat bitrotted initial experiments), and on the v65 virtual 6502 platform. You need a reasonably modern cc65 tree to build it. Floating point is not supported and there are some other awkward compiler limits with large stack variables. The current platforms use 16K banking but fixed bank/common ought to work as well. A minimum of 128K RAM is recommended.
 ## 6809
-Builds with gcc 6809. Kernel for a test platform using xroar, for COCO3 and for a Dragon32 with NX memory expansion card along with several other systems. Userspace is fairly complete. Standalone utilities understand how to drive big endian file systems. Code is very tight, size is smaller than Z80. With no framebuffer/font drivers probably usable on a straight 64K box with paging to hard disc (as original UZI did on Z80)
+The 6809 platform supports the Tandy COCO2/Dragon 64 with catridge, the Tandy COCO3, and some other platforms including the FPGA based 'multicomp'. The 6809 tree is built with gcc6809 and the compactness of the code means it is just about possible to run in 64K of memory with serial console.
 ## MSP430
 Somewhat bitrotted port with userspace and shell. Very tight on memory
 ## 6811K0 etc
@@ -62,7 +62,7 @@ Obvious target. Bootloader is written to load it as a 'start of day' disc (inclu
 because.....). Gets to init but then various things break. Needs a considerable amount of rework now the basic boot to user space is functional.
 
 ##Dragon NX-32
-Dragon with the Spinx memory board and a suitable disk controller (drivewire works but is a bit slow). Very well developed port with good hardware support.
+Dragon with the Spinx memory and SPI board or memory and a suitable disk controller (drivewire works but is a bit slow). Very well developed port with good hardware support.
 
 ##Epson PX-4plus
 Sketching this out as a test case for "how small can we go". The PX-4plus has 128(120?)K of I/O addressible RAMdisc, 64K of RAM and the ability to overlay a 32K ROM pod over 0x6000-0xBFFF. At the moment this port is just the basic bits fleshed out and compiled to see how the memory map would look and whether it would fit.
@@ -88,9 +88,21 @@ Unsupported Components
 - FDX floppy
 - Rememorizer
 
+##Multicomp 09
+
+An FPGA based 6809 platform providing a 12MHz 6809.
+
+Supported components
+SD controller
+UARTs
+MMU
+DS1302 RTC
+Drivewire
+
+
 ##N8VEM Mark IV (Z180)
 
-The current Z180 based N8VEM 'DIY' kit board. For more information about N8VEM see http://n8vem-sbc.pbworks.com/w/page/4200908/FrontPage
+The current Z180 based N8VEM 'DIY' kit board. For more information about N8VEM see https://retrobrewcomputers.org/doku.php?id=boards:sbc:z180_mark_iv:z180_mark_iv
 
 (The Mark1, Mark2 and Zeta v1 are not currently supported)
 
@@ -126,16 +138,16 @@ Supported components
 - RAM discs
 - SD card
 - Timer
+- Ethernet on newer FPGA firmware (testing)
 
 Unsupported
 - Serial speed setting with newer FPGA firmware
 - Flash memory interface
-- Ethernet on newer FPGA firmware
 
 ##Tandy COCO2
-In progress port for a machine with 64K RAM, cartridge and an IDE interface.
+This needs a machine with 64K RAM, cartridge and an IDE interface or the CocoSDC.
 
-#Tandy COCO3
+##Tandy COCO3
 Main 6809 platform, supports level 2 (job control, networking), drivewire, IDE etc
 
 ##Tandy TRS80 Model 4/4P
@@ -146,7 +158,7 @@ Supported components
 - 128K base memory banks (no other expanders yet)
 - Floppy controller
 - WD1010 hard disk controller
-- Serial (speed setting needs work)
+- Serial
 - RTC at 0xB0-0xBF
 - High resolution graphics card
 
@@ -156,6 +168,12 @@ Unsupported
 - Z180 and other extended memory bankers. These would be a nice one to add given programming information
 
 *NOTE*: You need a patched sdltrs to run this. The standard build has IRQ handling emulation errors and will not run Fuzix properly.
+
+##V65
+A virtual 6502 platform used for development. Fuzix supports all the base features including the IDE controller.
+
+##V69
+A virtual 68000 platform used for development. Currently simple single process memory management is supported along with low memory protection. Banked memory and the simple MMU are not yet supported. This port is intended to provide the basis for lower end 680x0 boards and machines. 128K of RAM is needed, but more is better to run larger software.
 
 ##Z80Pack
 Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
