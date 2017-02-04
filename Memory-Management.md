@@ -39,7 +39,7 @@ Yet To Start
 
 ##MPU
 
-Memory protection unit. Memory can be protected but there is no virtual to physical remapping. This is a variant on small paged but has some important differences.
+Memory protection unit. Memory can be protected but there is no virtual to physical remapping. This is a variant on soft MMU but has some important differences.
 
 ##Large Paged
 
