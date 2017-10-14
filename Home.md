@@ -4,7 +4,9 @@ The Z80 codebase supports multiple different retro and hobbyist Z80 platforms. A
 ## Z180
 Supported using the banked model and the Z80 codebase. Better memory management might be possible with some kind of base/limit memory allocator (perhaps steal the ELKS one), but the current supported platforms tend to have 512K+ memory so it's a non issue at this point.
 ## 6502
-The 6502 port now runs on the tgl6502 (somewhat bitrotted initial experiments), and on the v65 virtual 6502 platform. You need a reasonably modern cc65 tree to build it. Floating point is not supported and there are some other awkward compiler limits with large stack variables. The current platforms use 16K banking but fixed bank/common ought to work as well. A minimum of 128K RAM is recommended.
+The 6502 port now runs on the tgl6502 (somewhat bitrotted initial experiments), and on the v65 virtual 6502 platform. You need a reasonably modern cc65 tree to build it. Floating point is not supported and there are some other awkward compiler limits with large stack variables. The current platforms use 16K banking or fixed bank/common.A minimum of 128K RAM is recommended. Signal handling and some pre-emption features are not yet complete and parts of the build still have to be done by hand as the tooling isn't completed.
+## 65C816
+This port runs to userspace. A few things in userspace fail because of problems with cc65 assuming zero page is at memory address 0. Otherwise it has the same limits as the 6502 port.
 ## 6809
 The 6809 platform supports the Tandy COCO2/Dragon 64 with cartridge, the Tandy COCO3, and some other platforms including the FPGA based 'multicomp'. The 6809 tree is built with gcc6809 and the compactness of the code means it is just about possible to run in 64K of memory with serial console.
 ## MSP430
@@ -27,7 +29,7 @@ Core code builds with gcc and some of the minimal asm bits sketched out.
 
 # Platforms
 ## Amstrad NC100
-Initial target. Runs entirely off PCMCIA memory card. Various things like NMI handling to finish off
+Initial target. Runs entirely off PCMCIA memory card. Various things like NMI handling to finish off. Currently slightly broken following some core changes (14 Oct 2017)
 
 Supported components
 - LCD display panel
@@ -155,7 +157,7 @@ Boots to full userspace under emulation (sdltrs). As there is only 128K of RAM s
 
 Supported components
 - Text mode console
-- 128K base memory banks (no other expanders yet)
+- 128K base memory banks (no other expanders yet although they should be easy to add)
 - Floppy controller
 - WD1010 hard disk controller
 - Serial
@@ -186,7 +188,7 @@ Supported components
 - Virtual Hard Disk J (swap)
 
 ## ZX128
-Sinclair Spectrum 128 and related platforms. Requires userspace binaries built for 0x8000 base not 0x0100 base.
+Sinclair Spectrum 128 and related platforms. Requires userspace binaries built for 0x8000 base not 0x0100 base. Not quite functional, swap fails and to actually be useful will need a real disk interface.
 
 Supported components
 - Console/Keyboard
@@ -206,12 +208,11 @@ cause this limit). Some of the code for this is now in BANK32 but it needs the p
 
 - Microbee. Only the low 32K is banked, but some options to stuff things in add on ROM
 
-- N8VEM Mark 1, Mark 2, Zeta v1: Only the low 32K is banked (but there are *lots* of banks), just usually no timers
+- N8VEM Mark 1, Mark 2, Zeta v1: Only the low 32K is banked (but there are *lots* of banks), just usually no timers. Given a timer card on the ECB the older N8VEM should be a trivial port.
 
 Other possible targets that appear sufficiently capable
 
 - ABC806
-
 - Amstrad CPC series (using banked ROM for the OS)
 - Apple IIc/IIe (original Apple would need cc65 banking support writing)
 - Amstrad PCW16
