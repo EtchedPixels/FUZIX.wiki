@@ -43,7 +43,7 @@ Supported components
 Unsupported
 - NMI (suspend/auto-poweroff)
 
-##Amstrad NC200
+## Amstrad NC200
 Runs entirely off PCMCIA memory card. Various things like power buttons to sort out
 
 Supported components
