@@ -5,7 +5,6 @@ Please add any you find to the list and guess a rough priority ordering
 - locale (even if only C locale actually is supported) - wrap strcmp as strcoll(), nopping strxfrm etc
 - dbm
 - define `_unlocked` versions of stdio as the usual ones (no threads...)   _easy_
-- getmntent etc
 - getfsent/getfstype etc
 - getline/getdelim _medium difficulty_
 - strfry _hard to implement right shuffling_
