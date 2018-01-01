@@ -6,7 +6,9 @@ Supported using the banked model and the Z80 codebase. Better memory management 
 ## 6502
 The 6502 port now runs on the tgl6502 (somewhat bitrotted initial experiments), and on the v65 virtual 6502 platform. You need a reasonably modern cc65 tree to build it. Floating point is not supported and there are some other awkward compiler limits with large stack variables. The current platforms use 16K banking or fixed bank/common.A minimum of 128K RAM is recommended. Signal handling and some pre-emption features are not yet complete and parts of the build still have to be done by hand as the tooling isn't completed.
 ## 65C816
-This port runs to userspace. A few things in userspace fail because of problems with cc65 assuming zero page is at memory address 0. Otherwise it has the same limits as the 6502 port.
+For smaller systems (up to 512K RAM) this port is now fairly stable. Due to compiler limitations it lacks floating point support and has the same annoying limits as 6502. Signal handling and pre-emption are fully functional but the userspace code does not yet handle nested signals due to issues with saving/restoring bits of zero page. 6502 user space binaries run on the 65C816 port. As we don't have a good open source 65C816 16bit mode compiler there isn't currently a 16bit API.
+
+Larger systems are being worked on but this will probably need compiler changes as the cc65 compiler doesn't know how to generate clean split code/data binaries as is needed for a large memory system.
 ## 6809
 The 6809 platform supports the Tandy COCO2/Dragon 64 with cartridge, the Tandy COCO3, and some other platforms including the FPGA based 'multicomp'. The 6809 tree is built with gcc6809 and the compactness of the code means it is just about possible to run in 64K of memory with serial console.
 ## MSP430
@@ -16,16 +18,15 @@ Core kernel code built, currently putting together a 68HC811 board and developin
 ## 68000
 Currently supports single process in memory models aimed at low end SBC platforms. Able to fit under 64K and run protected on platforms that can be jumpered for low 64K protection, and makes proper use of user and supervisor modes. Work in progress to support banked, MMU and eventually 'fake MMU' setups.
 ## 8086
-Core code builds with bcc toolchain, no actual porting work done yet.
+Core code builds with gcc toolchain, basics of a PC port slowing being added.
 ## PDP/11
 Core code builds with gcc and some of the minimal asm bits sketched out.
 
 # Compilers
 - [SDCC 3.6](http://sdcc.sourceforge.net) (Z80) 
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
-- [CC65](http://cc65.github.io/cc65/) (6502), currentish git snapshot needed
-- GCC (68000, MSP430, 68HC11, PDP-11)
-- bcc (8086)
+- [CC65](http://cc65.github.io/cc65/) (6502, 65C816), currentish git snapshot needed
+- GCC (68000, 8086, MSP430, 68HC11, PDP-11)
 
 # Platforms
 ## Amstrad NC100
