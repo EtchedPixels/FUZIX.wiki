@@ -1,7 +1,6 @@
 # Swapping
 
-Because swap in occurs in the process context and the process may switch in during an interrupt we may do the swap in entirely with interrupts off. As our I/O subsystem is polled and many controllers have to disable interrupts anyway this is far less of an issue than on bigger systems. Fixing it probably requires fixing the
-IRQ return path logic. (IRQ return path and IRQ stacks fixed, testing swap fixes for the non single process in memory case - the single process case needs fork() dealing with as well)
+Because swap in occurs in the process context and the process may switch in during an interrupt we may do the swap in entirely with interrupts off. As our I/O subsystem is polled and many controllers have to disable interrupts anyway this is far less of an issue than on bigger systems. For banked at least we now support swapping with IRQ enabled. The core code also supports running as soft interrupts on top of a platform specific layer which can deal with hard interrupts and soft masking.
 
 It is also very hard to write a swap driver for a banked memory box because execution is occurring on the stack of the departing process. In order to write the new process into memory it is necessary to write to the
 top bank of the new process. To do that requires switching banks which means switching out the stack that is
