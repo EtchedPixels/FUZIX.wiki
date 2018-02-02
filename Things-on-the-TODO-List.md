@@ -13,7 +13,6 @@ The TODO List
 - Relocatable binary format
 - Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS, and interleaved maps as in 8086 Unix platforms.
 - "Shared" library support and maybe RLE compressed binaries. Shared in the sense of disk saving not memory
-- bogomips 8)
 - Report CPU type (Z80/Z180/T80 etc)
 - Finish post 2038 support (rework superblock bias field and propogate into inodes)
 - UZIX has a clever space saving merge of chown/chmod
@@ -40,4 +39,4 @@ statfs, sysconf(*), sysfs, sysi86, ustat(obsolete). what can we do in userspace 
 - TCP/IP (in progress)
 - Add a stack overflow sentinel and kill
 - Bankable userspace processes ?
-- Support for an out of kernel space secondary cache (as in ELKS - eg to use C128 RBU space to back fd)
+- Support for an out of kernel space secondary cache (as in ELKS - eg to use C128 RBU space to back fd) (in progress)
