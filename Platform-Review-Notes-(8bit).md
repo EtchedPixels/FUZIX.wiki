@@ -99,7 +99,7 @@ This has no timer interrupt. It could however support single tasking mode easily
 
 ## Apple IIgs
 
-There is no real open source 65c816 compiler option. That is probably the single sole barrier.
+There is no real open source 65c816 compiler option. That is probably the single sole barrier. There is now a 65C816 port to a simple simulation platform, but it uses cc65 so isn't optimized in any way for the processor.
 
 ## BBC Micro
 
