@@ -2,34 +2,37 @@
 
 ## Z80
 
-Current development platform. Boots to userspace and runs applications.
+Fairly stable. Boots to userspace and runs applications.
 
 ## 6809
 
-Big endian development platform. Boots to userspace and runs applications.
+Fairly stable. Boots to userspace and runs applications.
 
 ## 650x
 
-Boots to a userspace shell on the tgl6502 emulation. This is a 6502 with a fairly sane memory management unit. Less sane MMU can probably also be used, but platforms that bank only a 16K window will need some compiler/linker work first. 6509 is *special*, it would need quite distinct support in some areas. It's also however probably the cleanest to support although memory hungry (only 64K banks).
+Some work was done on tgl6502, and also on the v65 virtual platform. It sort of works but isn't really stable and polished.
+
+## 65c816
+
+Stable and mostly complete port both for small memory (<=512K) and large (512K-8MB) systems. Fuzix can't really usefully use 8MB however.
 
 # Standard Banking Types
 
 ## Flexible 16K banks
 
-This is the ideal arrangement and is found on MSX, Amstrad PCW and some other systems. Higher end 6809 systems generally implement 8K banks but these can be used in pairs with the 16K bank code. Somewhat tested.
+This is the ideal arrangement and is found on MSX, Amstrad PCW and some other systems. Higher end 6809 systems generally implement 8K banks but these can be used in pairs with the 16K bank code. Complete for most processors.
 
 ## Flexible 32K banks
 
-This configuration works but requires some udata copying on process switching. This configuration is hard to get right as the kernel map contains no user pages. Requires special bank handling code. Currently only done for the 6809/Dragon port using the SAM multiplexor hardware.
+This configuration works but requires some udata copying on process switching. This configuration is hard to get right as the kernel map contains no user pages. Requires special bank handling code. Was done for some experimental Dragon hacks only.
 
 ## Fixed banks
 
-Systems with a common and multiple banks that sit below or above the fixed common. This model is used for systems that have a fixed banking setup (eg Z80Pack) and also for those where there is paging but a given page can only occupying a fixed address range. Some systems have the top 32K fixed which is a bit limiting for
-process space size. Tested.
+Systems with a common and multiple banks that sit below or above the fixed common. This model is used for systems that have a fixed banking setup (eg Z80Pack) and also for those where there is paging but a given page can only occupying a fixed address range. Some systems have the top 32K fixed which is a bit limiting for process space size. Stable and tested.
 
 ## 32K bank with fixed top
 
-This works like a 32K banked system but the upper chunks of "large" programs are copied (lazily) on taskswitch to and from blocks of the upper memory. Might be needed for the uBee, N8VEM mark 2. The C128 roughly fits this pattern. Test code is written but currently binman can't handle the kernel images with a giant hole in the middle that this produces.
+This works like a 32K banked system but the upper chunks of "large" programs are copied (lazily) on taskswitch to and from blocks of the upper memory. Might be better for the uBee, N8VEM mark 2. The C128 roughly fits this pattern. Test code is written but currently binman can't handle the kernel images with a giant hole in the middle that this produces.
 
 ## Single 16K window is bankable
 
@@ -57,15 +60,11 @@ The flat linear map layer is under development and intended to handle 68000 and 
 
 ## 6509
 
-The 6509 is a 6502 with banking, however the banking is for the full address space - no common, and the only operations you get for out of bank access are "far write", "far read". Needs some very different syscall and irq paths.
+The 6509 is a 6502 with banking, however the banking is for the full address space - no common, and the only operations you get for out of bank access are "far write", "far read". Needs some very different syscall and irq paths. The core 6502 code is written to support this model.
 
 ## Amstrad CPC
 
 ROM is bankable in 16K with a lot of ROM space available. RAM is split into 16K banks but which blocks can go in which bank is at best described as "convoluted". There are allocation models that work.
-
-## SAM based 6809
-
-Tandy COCO, Dragon64 etc. These have cartridge and system ROMs in a 32K bank plus two 32K banks of RAM. Either RAM bank can be mapped low, or they can be mapped low and high together but only in one layout. Needs the OS in cartridge. Some tricky bits in the interrupt and IRQ paths but this model is now supported.
 
 ## SAM Coupe
 
