@@ -34,6 +34,12 @@ In Z80 mode this acts much like a normal 128K Z80 platform except that several i
 
 Priority: Medium
 
+## Elan Enterprise
+
+Fastish Z80 machine with co-processors and 16K banked memory for up to 1MB or so memory. Floppy disk but limited hard disk options.
+
+Priority: low
+
 ## Microbee
 
 The Microbee systems use mostly standard components including 6845 video. The memory is basically 32K banked, 32K fixed (the screen can be mapped differently, and there are some ROM mappings). Some of the video arrangements are odd. Keyboard scanning on older machines is quite unique and uses the 6845 light pen input.
