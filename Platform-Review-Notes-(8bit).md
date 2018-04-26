@@ -14,11 +14,11 @@ Priority: Low
 
 ## Apple IIe
 
-The difficulty of the port depends a lot upon the cards fitted. With a 64K 80column card the machine has enough memory but the memory map is a little odd. There are also banked cards like the Ramworks that would fit the job nicely. Additional memory cards in other slots however only act as RAMdisc so are less useful. Other challenges include the demented floppy disk drivers, but these are well documented.
+The difficulty of the port depends a lot upon the cards fitted. With a 64K 80column card the machine has enough memory but the memory map is a little odd. There are also banked cards like the Ramworks that would fit the job nicely. Additional memory cards in other slots however only act as RAMdisc so are less useful. Other challenges include the demented floppy disk drivers, but these are well documented. The standard Apple IIe has no timer interrupts so a mouse card or similar, or a IIc would be needed.
 
 6502 support is (in general) harder, but looks doable given memory expansions.
 
-Priority: medium (looks a sensible platform but needs a lot of work)
+Priority: medium (looks a sensible platform but needs a lot of work). Some early bits sketched out to explore
 
 ## BBC Master
 
@@ -33,6 +33,12 @@ In Z80 mode this acts much like a normal 128K Z80 platform except that several i
 6502 mode is a different matter. Possibly it will make sense to flip a few routines into 6502 mode where there is a speed benefit. 6502 applications and Z80 kernel would be an amusing drunken hack.
 
 Priority: Medium
+
+## Commdore Plus 4
+
+In its base form this machine doesn't have a lot going for it but there are banked memory extenders and some of them permit swapping all but a low 4K of common space and also can handle up to 1MB. Unfortunately while the disk I/O sucks less than a Commodore 64/128 it still sucks and there is also no real hard disk option. The disk interface is difficult to write to, and the disk drive has a mind of its own so needs a lot of coaxing to handle "normal" disk.
+
+Priority: Low
 
 ## Elan Enterprise
 
