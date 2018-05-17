@@ -52,7 +52,7 @@ The Microbee systems use mostly standard components including 6845 video. The me
 
 No core changes needed to Fuzix to support, and a huge amount of reference material and code exists. The main work required is the tools to read and write the floppy disk image formats used by the system and emulators, as well as a boot loader.
 
-Priority: In progress.
+Priority: Mostly done.
 
 ## PC88
 
