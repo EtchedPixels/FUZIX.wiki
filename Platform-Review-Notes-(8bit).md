@@ -88,6 +88,14 @@ In theory this is doable using a microdrive as swap and putting a banked kernel 
 
 Firstly this would need a new compiler (probably a port of pcc or cc65) to generate 6801 code. Secondly the MCX128 doesn't have an I/O device attached so some kind of add on disk interface might be needed. The CPU is also very slow and may not be up to bitbanging SD at a useful rate.
 
+## Tandy TRS80 Model 1
+
+This looks to be doable with expansions, although it would need 0x8000 linked binaries (or relocatables to get sorted out). The low 16K is filled with fixed ROM, keyboard and video mappings but the ROM does revector interrupts through RAM. 16384-32767 are unbanked memory and 32768 and above are banked memory with the SuperMEM and similar boards.
+
+Some mappings are different to the Model 4/4P including some being MMIO. The software disk interface has some extra wrinkles due to the doubler, and the interrupt logic is different. The hard disk and serial however do look the same to software (or near enough - no interrupts on the Model 1 RS232)
+
+Doable but really needs a banked kernel sitting in two 32K banks with common and data in 16K-32K.
+
 ## Tandy WP-2
 
 This is not quite the same hardware as the Amstrad NC100. In particular it doesn't use PCMCIA cards and it has less flexible memory banking. The upper 32K can switch through internal RAM (up to 128K with some fudging) and memory cards for another 128K. Some of the RAM is swallowed for the LCD.
