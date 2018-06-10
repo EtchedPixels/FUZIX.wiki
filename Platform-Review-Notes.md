@@ -1,5 +1,11 @@
 # Platforms That Have Been Reviewed But No Real Code Is Done
 
+## Alpha Micro AM-100
+
+A curious system with a 16bit WD16 processor, lots of expansions including hard disks and banked memory.
+
+Priority: very low (someone would need to write a C compiler for it...)
+
 ## Alphatronic (aka Matmos)
 
 Only has 64K of RAM but allows for 16K of cartridges as well. Might just about fit but would probably be a very sucky port even though for once it's a machine that actually has a DMA controller!
@@ -8,7 +14,7 @@ Priority: very low
 
 ## Amstrad CPC6128/6128+
 
-Requires the OS is banked in 16K chunks, possibly in ROM for best results. Otherwise it's got the same floppy drive as the Spectrum +3 / PCW8256 and many other similarities, just a differently demented memory banking scheme. No core changes needed to Fuzix beyond the Spectrum needs
+Requires the OS is banked in 16K chunks, possibly in ROM for best results. Otherwise it's got the same floppy drive as the Spectrum +3 / PCW8256 and many other similarities, just a differently demented memory banking scheme. No core changes needed to Fuzix beyond the Spectrum needs. One problem is that a 6128/+ want a different memory model to machines that have expanded RAM. Putting the kernel in ROM catridge also changes the model somewhat.
 
 Priority: Low (best assembled out of PCW, Spectrum and TRS80 code once those platforms are done)
 
@@ -84,6 +90,14 @@ Contrary to the name these are Z80 based boxes. The platform has 64K of main RAM
 There are lots of complicated ROM mapping modes that basically don't matter (short of Fuzix on cartridge).
 
 Priority: Low (the biggest problem is that most information is in Japanese)
+
+## S100
+
+S100 is a bus not a system. It's a big challenge to deal with because in the S100 era 'compatible' was at the CP/M BIOS level and it was normal to hack together BIOS customisations to match the cards installed. In other words S.100 doesn't actually have an 'architecture' as a system.
+
+It isn't clear what the right approach is given that S.100 systems differ on memory management, CPU features, I/O devices and just about everything else imaginable.
+
+Priority: Low (once the Cromemco port is done it will be worth looking how to build from there)
 
 ## Sam Coupe
 
