@@ -64,6 +64,12 @@ The later 80-bus system after the Nascom. Early setups have the same page mode a
 
 Priority: low
 
+## Geneve
+
+What the TI99/4A should have been. 512K-2MB RAM, floppy and hard disks, nice graphics. There is a gcc target for this processor although it's old and it's not clear how solid the port is.
+
+Priority: very low
+
 ## Grundy Newbrain
 
 Although the base system has little RAM a lot could be added in memory packs. Some of the interfaces are a little weird but it's basically yet another CP/M Z80 system with optional banked memory.
