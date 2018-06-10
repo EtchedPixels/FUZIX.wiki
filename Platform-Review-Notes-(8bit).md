@@ -1,5 +1,11 @@
 # Platforms That Have Been Reviewed But No Real Code Is Done
 
+## Alphatronic (aka Matmos)
+
+Only has 64K of RAM but allows for 16K of cartridges as well. Might just about fit but would probably be a very sucky port even though for once it's a machine that actually has a DMA controller!
+
+Priority: very low
+
 ## Amstrad CPC6128/6128+
 
 Requires the OS is banked in 16K chunks, possibly in ROM for best results. Otherwise it's got the same floppy drive as the Spectrum +3 / PCW8256 and many other similarities, just a differently demented memory banking scheme. No core changes needed to Fuzix beyond the Spectrum needs
@@ -34,7 +40,7 @@ In Z80 mode this acts much like a normal 128K Z80 platform except that several i
 
 Priority: Medium
 
-## Commdore Plus 4
+## Commodore Plus 4
 
 In its base form this machine doesn't have a lot going for it but there are banked memory extenders and some of them permit swapping all but a low 4K of common space and also can handle up to 1MB. Unfortunately while the disk I/O sucks less than a Commodore 64/128 it still sucks and there is also no real hard disk option. The disk interface is difficult to write to, and the disk drive has a mind of its own so needs a lot of coaxing to handle "normal" disk.
 
@@ -46,13 +52,30 @@ Fastish Z80 machine with co-processors and 16K banked memory for up to 1MB or so
 
 Priority: low
 
-## Microbee
+## Gemini
 
-The Microbee systems use mostly standard components including 6845 video. The memory is basically 32K banked, 32K fixed (the screen can be mapped differently, and there are some ROM mappings). Some of the video arrangements are odd. Keyboard scanning on older machines is quite unique and uses the 6845 light pen input.
+The later 80-bus system after the Nascom. Early setups have the same page mode as the Nascom did but the later hardware (GM813) includes quite a sophisticated setup for paging up to 512K (later 1MB) of memory into banks of address space. The biggest challenge may well be the SASI/SCSI controller as the emulators don't support it fully and the SASI is nothing more than direct access to the bus signals with support for a read/write generating the relevant strobes. The optional high resolution video card is also seriously weird.
 
-No core changes needed to Fuzix to support, and a huge amount of reference material and code exists. The main work required is the tools to read and write the floppy disk image formats used by the system and emulators, as well as a boot loader.
+Priority: low
 
-Priority: Mostly done.
+## Grundy Newbrain
+
+Although the base system has little RAM a lot could be added in memory packs. Some of the interfaces are a little weird but it's basically yet another CP/M Z80 system with optional banked memory.
+
+Priority: very low (no open emulator ?)
+
+## LOBO Max
+
+Start with a TRS80 model 1 compatible system and add much of what the model 4 can do - but differently.
+
+Priority: low
+
+## NASCOM
+
+The base Nascom is a fairly conventional early home computer however the 80-bus expansions included floppy, SASI and SCSI disks as well as banked memory (4 x 64K) and in CP/M mode the memory map is quite sane. There is no useful timer on the base system so you'd also need a suitable I/O card with a CTC on it. There's also the MAP-80 card for it which has it's own slightly more flexible banking arrangement. (xbeaver provides some of the needed emulations for 80-bus
+systems)
+
+Priority: low
 
 ## PC88
 
@@ -87,14 +110,6 @@ In theory this is doable using a microdrive as swap and putting a banked kernel 
 ## Tandy MC10 with MCX128 expansion
 
 Firstly this would need a new compiler (probably a port of pcc or cc65) to generate 6801 code. Secondly the MCX128 doesn't have an I/O device attached so some kind of add on disk interface might be needed. The CPU is also very slow and may not be up to bitbanging SD at a useful rate.
-
-## Tandy TRS80 Model 1
-
-This looks to be doable with expansions, although it would need 0x8000 linked binaries (or relocatables to get sorted out). The low 16K is filled with fixed ROM, keyboard and video mappings but the ROM does revector interrupts through RAM. 16384-32767 are unbanked memory and 32768 and above are banked memory with the SuperMEM and similar boards.
-
-Some mappings are different to the Model 4/4P including some being MMIO. The software disk interface has some extra wrinkles due to the doubler, and the interrupt logic is different. The hard disk and serial however do look the same to software (or near enough - no interrupts on the Model 1 RS232)
-
-Doable but really needs a banked kernel sitting in two 32K banks with common and data in 16K-32K.
 
 ## Tandy WP-2
 
