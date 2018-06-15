@@ -76,6 +76,14 @@ Although the base system has little RAM a lot could be added in memory packs. So
 
 Priority: very low (no open emulator ?)
 
+## Guepard
+
+Another TRS80-ish system but actually a lot more powerful and disk based. The core system has TRS80 model 1 lookalike video, keyboard and floppy but the I/O can be paged out to run CP/M. The video is actually 6845 based and as well as being configured to look like a TRS80 model one actually has 2K of video RAM plus 2K attribute RAM which also provides for colour.
+
+Hard disk and memory banking for the top 32K were supported with add on cards but it's not clear how they worked at this point.
+
+Priority: very low (no open emulator, very obscure but interesting machine)
+
 ## LOBO Max
 
 Start with a TRS80 model 1 compatible system and add much of what the model 4 can do - but differently.
@@ -97,6 +105,10 @@ There are lots of complicated ROM mapping modes that basically don't matter (sho
 
 Priority: Low (the biggest problem is that most information is in Japanese)
 
+## RC2014
+
+The basic system doesn't support enough memory to be interesting and also lacks timers. There is now a 512K card with 32K paging, and there are CF and IDE cards. There is still no generally available timer with interrupts so that makes supporting RC2014 as it now stands less interesting. There are designs kicking around for Z180 and Z280 boards that might make it more interesting too.
+
 ## S100
 
 S100 is a bus not a system. It's a big challenge to deal with because in the S100 era 'compatible' was at the CP/M BIOS level and it was normal to hack together BIOS customisations to match the cards installed. In other words S.100 doesn't actually have an 'architecture' as a system.
@@ -110,6 +122,12 @@ Priority: Low (once the Cromemco port is done it will be worth looking how to bu
 Lot of documentation gaps, and a rather awkward 32Kish banking system. The 32K/32K split requires core Fuzix kernel work to enable, although a simple 32K banked mode could probably be brought up today with no changes
 
 Priority: High (in order to get 32K/32K supported and debugged)
+
+## ZX Spectrum Next
+
+Tons of memory, sensible memory management, SD card and more.
+
+Priority: low (maybe when it's generally available)
 
 # Platforms That Would Be Extremely Silly
 
@@ -160,6 +178,10 @@ There is no real open source 65c816 compiler option. That is probably the single
 
 The top 16K is fixed as MOS and while you can get a lot of memory in the 16K 'sideways' window, you would have to get the kernel banked into sideways ROM with its common and data in the low 32K *and* get all the bits MOS demands and apps in the low 32K and 16K of sideways. Task switching would involve a lot of copying with a 6502 processor at quite low clock rate. Worse yet the video is stuck in the middle of memory so you'd
 have to teach cc65 to link applications with a 1K hole in them !
+
+## LiNC80
+
+Has only a 16K banking window for memory so as well as being an obscure homebrew system would also be difficult to support sensibly.
 
 ## N8VEM Mark 2
 
