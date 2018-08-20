@@ -27,210 +27,51 @@ Core code builds with gcc and some of the minimal asm bits sketched out.
 - GCC (68000, 8086, MSP430, 68HC11, PDP-11)
 
 # Platforms
-## Amstrad NC100
-Initial target. Runs entirely off PCMCIA memory card. Various things like NMI handling to finish off. Currently slightly broken following some core changes (14 Oct 2017)
 
-Supported components
-- LCD display panel
-- Banked memory (16K flexible banks)
-- Keyboard
-- Serial port
-- PCMCIA port
-- Printer
-- Sound
+Currently the following systems are supported to some degree. See the Kernel/platform-foo/README for each platform for more information
 
-Unsupported
-- NMI (suspend/auto-poweroff)
+## Current Ports
+ - Amstrad NC100/NC200
+ - Dragon 32/64 with MOO or Spinx cartridge
+ - Memotech 512
+ - Microbee series
+ - MSX2
+ - N8VEM Mark 4 (Mark 1 and 2 are not supported as they lack a timer)
+ - Multicomp 09 (FPGA 6809 system)
+ - P112
+ - SocZ80 (FPGA super fast Z80 system)
+ - Tandy COCO2 with IDE or SD cartridge including flash ROM
+ - Tandy COCO3
+ - Tandy TRS80 Model I, III and 4/4D/4P
+ - Video Genie (aka Dick Smith/TRZ/PMC)
+ - Zeta V2 (not V1)
 
-## Amstrad NC200
-Runs entirely off PCMCIA memory card. Various things like power buttons to sort out
+## In Progress
+ - Amstrad PCW8256 series
+ - Cromemco
+ - EACA Video Genie with EG64 banked memory (or TRS80 with clone of EG64 such as the Lubomir Soft Banker)
+ - LNW80
+ - Nascom/Gemini
+ - RC2014
+ - Sam Coupe
 
-Supported components
-- LCD display panel (but not yet with the right sized fonts so you'll need a magnifier!)
-- Banked memory (16K flexible banks)
-- Keyboard
-- Serial port
-- PCMCIA port
-- Printer
+## Bitrotted
+ - MSP430fr5969
+ - ZX128
 
-Unsupported
-- Power button
-- Backlight control
-- Floppy drive
+## Virtual Platforms For Core Debug/Development
+ - v65 - simple banked 6502 emulator
+ - v65c816 - simple 65C816 emulator
+ - v68 - simple 68000 emulator
+ - z80pack - Z80 system emulator for a Z80 and CP/M, MP/M style machine
 
-## Amstrad PCW8256/8512/9256/9512/...
-Obvious target. Bootloader is written to load it as a 'start of day' disc (including graphical progress bar
-because.....). Gets to init but then various things break. Needs a considerable amount of rework now the basic boot to user space is functional.
-
-## Dragon NX-32
-Dragon with the Spinx memory and SPI board or memory and a suitable disk controller (drivewire works but is a bit slow). Very well developed port with good hardware support.
-
-## Epson PX-4plus
-Sketching this out as a test case for "how small can we go". The PX-4plus has 128(120?)K of I/O addressable RAMdisc, 64K of RAM and the ability to overlay a 32K ROM pod over 0x6000-0xBFFF. At the moment this port is just the basic bits fleshed out and compiled to see how the memory map would look and whether it would fit.
-
-There is a PX-4 emulator (and its GPL) but it's for Windows <http://homepage3.nifty.com/takeda-toshiya/>. Runs nicely in Wine though.
-
-## MSX
-Partly sketched out. Good enough to boot an MSX emulator with a MegaRAM, find the MegaRAM and set it up, or with an MSX2 mapper. There is a rather more complete and useful MSX2 port with SD card, keyboard etc.
-
-## MTX512
-Boots to full userspace under emulation.
-
-Supported Components
-- SDX/FDX 80 column display
-- 40 column VDP display
-- Keyboard
-- SDX floppy (not FDX)
-- Silicon disc
-- Z80 DART serial ports
-
-Unsupported Components
-- Sound
-- FDX floppy
-- Rememorizer
-
-## Multicomp 09
-
-An FPGA based 6809 platform providing a 12MHz 6809.
-
-Supported components
-SD controller
-UARTs
-MMU
-DS1302 RTC
-Drivewire
-
-
-## N8VEM Mark IV (Z180)
-
-The current Z180 based N8VEM 'DIY' kit board. For more information about N8VEM see https://retrobrewcomputers.org/doku.php?id=boards:sbc:z180_mark_iv:z180_mark_iv
-
-(The Mark1, Mark2 and Zeta v1 are not currently supported)
-
-Supported Components
-- IDE
-- SD card
-- Serial
-
-Unsupported Components
-- ECB Bus (except PropIO)
-
-## P112 (Z180)
-
-A Z180 single board computer available in kit or built form: https://661.org/p112/
-
-With 1MB RAM.
-
-Supported Components
-- G-IDE
-- Serial
-- Floppy
-
-Unsupported Components
-- All the rest
-
-## SocZ80 (128MHz T80)
-The code is actually heavily built upon Will Sowerbutts port to SocZ80 and Fuzix now runs on SocZ80.
-
-Supported components
-- USB virtual serial (with problems)
-- Real serial port
-- MMU (configured for 16K banking)
-- RAM discs
-- SD card
-- Timer
-- Ethernet on newer FPGA firmware (testing)
-
-Unsupported
-- Serial speed setting with newer FPGA firmware
-- Flash memory interface
-
-## Tandy COCO2
-This needs a machine with 64K RAM, cartridge and an IDE interface or the CocoSDC.
-
-## Tandy COCO3
-Main 6809 platform, supports level 2 (job control, networking), drivewire, IDE etc
-
-## Tandy TRS80 Model 4/4P
-Boots to full userspace under emulation (sdltrs). As there is only 128K of RAM swap is fairly essential.
-
-Supported components
-- Text mode console
-- 128K base memory banks (no other expanders yet although they should be easy to add)
-- Floppy controller
-- WD1010 hard disk controller
-- Serial
-- RTC at 0xB0-0xBF
-- High resolution graphics card
-
-Unsupported
-- Double sided disks
-- Single/double density detection
-- Z180 and other extended memory bankers. These would be a nice one to add given programming information
-
-*NOTE*: You need a patched sdltrs to run this. The standard build has IRQ handling emulation errors and will not run Fuzix properly.
-
-## V65
-A virtual 6502 platform used for development. Fuzix supports all the base features including the IDE controller.
-
-## V68
-A virtual 68000 platform used for development. Currently simple single process memory management is supported along with low memory protection. Banked memory and the simple MMU are not yet supported. This port is intended to provide the basis for lower end 680x0 boards and machines. 128K of RAM is needed, but more is better to run larger software.
-
-## Z80Pack
-Virtual platform by Udo Munk. This is used for development work as it is easy to reconfigure the memory layout and also to put debugging traps into the emulator.
-
-Supported components
-- Consoles 0-2
-- Memory banking (fixed banks)
-- Virtual Floppy A, B, C, D
-- Virtual Hard Disk I
-- Virtual Hard Disk J (swap)
-
-## ZX128
-Sinclair Spectrum 128 and related platforms. Requires userspace binaries built for 0x8000 base not 0x0100 base. Not quite functional, swap fails and to actually be useful will need a real disk interface.
-
-Supported components
-- Console/Keyboard
-- Interface 1 + Microdrive
-- Generic IDE interface
-
-Unsupported
-- Sound
-- Interface 1 serial and net
-- The various floppy interfaces
-- Spectranet, DivIDE extra memory, etc
-
-
-## Other Targets
+## Other Potential Targets
 There are multiple machines which allow only the low 32K to be banked (or have other effective rules that
-cause this limit). Some of the code for this is now in BANK32 but it needs the proof of concept finishing. In particular the uarea stash must move depending upon the program size.
-
-- Microbee. Only the low 32K is banked, but some options to stuff things in add on ROM
+cause this limit).
 
 - N8VEM Mark 1, Mark 2, Zeta v1: Only the low 32K is banked (but there are *lots* of banks), just usually no timers. Given a timer card on the ECB the older N8VEM should be a trivial port.
 
-Other possible targets that appear sufficiently capable
-
-- ABC806
-- Amstrad CPC series (using banked ROM for the OS)
-- Apple IIc/IIe (original Apple would need cc65 banking support writing)
-- Amstrad PCW16
-- Atari 800XL etc with memory expanders (needs cc65 banking support first)
-- BBC Plus/Master (very tight even with cc65 banked)
-- C128+ in Z80 mode
-- Camputers Lynx
-- Coleco Adam
-- Newbrain
-- Sam Coupe
-- Sinclair Spectrum +2A/3 (although the banking is quite awkward)
-- Sinclair Spectrum with Interface 1/2 and banked ROM cartridge (this would need some interesting I/O drivers and probably be limited to single tasking if using microdrives as swap) (see ZX128)
-- Sord M5
-- Some of the Sharp MZ systems as supported in MZIX. 
-- Later Thompson DCM series machines (mostly sold in France). This would be a difficult port due to the small banked memory window
-- Tandy MC10 with MCX128 expander (6803 - so would also need a compiler!)
-
-Probably a few others too.
-
+For other possible targets that appear sufficiently capable see the platform review page.
 
 # File System
 
