@@ -159,13 +159,15 @@ Unfortunately the lower 32K consists of ROM banks so the kernel would pretty muc
 
 ## Thomson MO/TO series
 
+Thomson TO8/TO9+ and MO6 (mostly sold in France). This would be a difficult port due to the non-contiguous banked zones and interrupt vectors being hardwired to the system ROM, which performs some internal processing before jumping to some location in RAM.
 
-The bigger systems in this range have a lot of memory and a considerable number of peripherals suitable for storage. The main problem is the memory subsystem.
-There are two 16K windows to access the RAM banks at 0000-3FFF and A000-DFFF. High space (E000-FFFF) is I/O and ROM. The remaining space is split between a fixed 16K of RAM (6000-9FFF) and two 8K pages at 4000-5FFF. Unless the kernel can be made to fit in 24K, this would require banked 6809 code, which gcc doesn't support in the way we need. The video framebuffer can be moved to bank 2 or 3, getting it out of the central memory space.
+The bankable memory spaces are 0000-3FFF and A000-DFFF. Each can point to any of the 32 RAM banks. At 4000-9FFF we have a contiguous 24K space, non-bankable.
 
-Another problem is that the system ROMs are hardwired in the high space, making it impossible to directly handle interrupts (they jump to some ROM code, which does some processing before calling an user routine in RAM). The only way around this would be to replace the ROM inside the machine, which is what the OS/9 for Thomson project went with.
+Video RAM can be either at 4000-5FFF, or in one of the banked pages. This would allow to map it out when application code is executing.
 
-The MO6 has a different memory map, but the same problems.
+From E000 to FFFF it's all I/O devices and ROMs.
+
+For the MO6, the addresses are different, but the problems are mostly the same.
 
 ## Zeta Mark 1
 
