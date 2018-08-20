@@ -107,7 +107,9 @@ Priority: Low (the biggest problem is that most information is in Japanese)
 
 ## RC2014
 
-The basic system doesn't support enough memory to be interesting and also lacks timers. There is now a 512K card with 32K paging, and there are CF and IDE cards. There is still no generally available timer with interrupts so that makes supporting RC2014 as it now stands less interesting. There are designs kicking around for Z180 and Z280 boards that might make it more interesting too.
+The basic system doesn't support enough memory to be interesting and also lacks timers. There is now a 512K card with 32K paging, and there are CF and IDE cards. There is still no generally available timer with interrupts so that makes supporting RC2014 as it now stands less interesting. There are designs kicking around for Z180 and Z280 boards that might make it more interesting too. There is an older 3rd party port to a variant RC2014.
+
+Priority: Medium (port now in progress)
 
 ## S100
 
@@ -121,7 +123,7 @@ Priority: Low (once the Cromemco port is done it will be worth looking how to bu
 
 Lot of documentation gaps, and a rather awkward 32Kish banking system. The 32K/32K split requires core Fuzix kernel work to enable, although a simple 32K banked mode could probably be brought up today with no changes
 
-Priority: High (in order to get 32K/32K supported and debugged)
+Priority: High (in order to get 32K/32K supported and debugged). Port now in progress.
 
 ## ZX Spectrum Next
 
@@ -156,6 +158,7 @@ This is not quite the same hardware as the Amstrad NC100. In particular it doesn
 Unfortunately the lower 32K consists of ROM banks so the kernel would pretty much have to be on a ROM cartridge so you'd have to make an IC card flash cartridge or similar and use a 128K RAM in the system to provide 3 process banks and kernel data. The rest would need to use serial floppy.
 
 ## Thomson MO/TO series
+
 
 The bigger systems in this range have a lot of memory and a considerable number of peripherals suitable for storage. The main problem is the memory subsystem.
 There are two 16K windows to access the RAM banks at 0000-3FFF and A000-DFFF. High space (E000-FFFF) is I/O and ROM. The remaining space is split between a fixed 16K of RAM (6000-9FFF) and two 8K pages at 4000-5FFF. Unless the kernel can be made to fit in 24K, this would require banked 6809 code, which gcc doesn't support in the way we need. The video framebuffer can be moved to bank 2 or 3, getting it out of the central memory space.
