@@ -36,15 +36,19 @@ Currently the following systems are supported to some degree. See the Kernel/pla
  - Memotech 512
  - Microbee series
  - MSX2
- - N8VEM Mark 4 (Mark 1 and 2 are not supported as they lack a timer)
+ - N8VEM/RBSBC v2
+ - N8VEM Mark 4
  - Multicomp 09 (FPGA 6809 system)
  - P112
+ - RC2014 (512K banked and 64k+ROM both require the RTC card)
+ - SC108 (not yet released)
  - SocZ80 (FPGA super fast Z80 system)
  - Tandy COCO2 with IDE or SD cartridge including flash ROM
  - Tandy COCO3
  - Tandy TRS80 Model I, III and 4/4D/4P
  - Video Genie (aka Dick Smith/TRZ/PMC)
- - Zeta V2 (not V1)
+ - Zeta V1
+ - Zeta V2
 
 ## In Progress
  - Amstrad PCW8256 series
@@ -52,7 +56,6 @@ Currently the following systems are supported to some degree. See the Kernel/pla
  - EACA Video Genie with EG64 banked memory (or TRS80 with clone of EG64 such as the Lubomir Soft Banker)
  - LNW80
  - Nascom/Gemini
- - RC2014
  - Sam Coupe
 
 ## Bitrotted
@@ -64,14 +67,6 @@ Currently the following systems are supported to some degree. See the Kernel/pla
  - v65c816 - simple 65C816 emulator
  - v68 - simple 68000 emulator
  - z80pack - Z80 system emulator for a Z80 and CP/M, MP/M style machine
-
-## Other Potential Targets
-There are multiple machines which allow only the low 32K to be banked (or have other effective rules that
-cause this limit).
-
-- N8VEM Mark 1, Mark 2, Zeta v1: Only the low 32K is banked (but there are *lots* of banks), just usually no timers. Given a timer card on the ECB the older N8VEM should be a trivial port.
-
-For other possible targets that appear sufficiently capable see the platform review page.
 
 # File System
 
