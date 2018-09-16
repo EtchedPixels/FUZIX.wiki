@@ -24,7 +24,7 @@ This is the ideal arrangement and is found on MSX, Amstrad PCW and some other sy
 
 ## Flexible 32K banks
 
-This configuration works but requires some udata copying on process switching. This configuration is hard to get right as the kernel map contains no user pages. Requires special bank handling code. Was done for some experimental Dragon hacks only.
+This configuration works but requires some udata copying on process switching. This configuration is hard to get right as the kernel map contains no user pages. Requires special bank handling code.
 
 ## Fixed banks
 
@@ -41,6 +41,10 @@ Common on 6502 boxes in particular. Good model for single process, large memory,
 In the case where you have only 16K bankable memory but have either a 6809 CPU (where the kernel fits in 32K including data if you squeeze hard) or some other banking option (eg ZX Spectrum128, MSX1 cartridge ROM of the OS), then it becomes more practical and larger programs can lazy copy from a 16K bank into a common block for the other half of the 32K (and also run banked with their own common in theory).
 
 Implemented, but not yet working reliably when swapping , on the ZX Spectrum 128K
+
+## No Common
+
+Systems with a tiny bit of common memory or no common memory except some kind of way to move bytes from bank to bank. For example the Cromemco. These systems are now supported by the Z80 -thunked implementation but are tricky to get right.
 
 ## External Memory Banks Accessed By I/O
 
@@ -68,7 +72,7 @@ ROM is bankable in 16K with a lot of ROM space available. RAM is split into 16K 
 
 ## SAM Coupe
 
-32K banks but with 16K granularity. 32K banking should work but there may be tricks we can pull with the better granularity.
+32K banks but with 16K granularity. 32K banking should work but there may be tricks we can pull with the better granularity. 32K banking is in progress.
 
 ## Sinclair Spectrum And Clones
 
