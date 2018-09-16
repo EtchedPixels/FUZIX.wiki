@@ -109,7 +109,7 @@ Priority: Low (the biggest problem is that most information is in Japanese)
 
 The basic system doesn't support enough memory to be interesting and also lacks timers. There is now a 512K card with 32K paging, and there are CF and IDE cards. There is still no generally available timer with interrupts so that makes supporting RC2014 as it now stands less interesting. There are designs kicking around for Z180 and Z280 boards that might make it more interesting too. There is an older 3rd party port to a variant RC2014.
 
-Priority: Medium (port now in progress)
+Done
 
 ## S100
 
@@ -173,6 +173,8 @@ For the MO6, the addresses are different, but the problems are mostly the same.
 
 This has no timer interrupt. It could however support single tasking mode easily enough and in theory it has an RTC and serial interrupts with a serial TX FIFO so keeping it sending NUL's would allow a timer tick calibrated with the RTC and probably ok with most terminals
 
+Done (with better hacks than the FIFO one)
+
 # Platforms That Don't Appear To Be Supportable Although They Have The Resources
 
 ## Apple IIgs
@@ -191,6 +193,8 @@ Has only a 16K banking window for memory so as well as being an obscure homebrew
 ## N8VEM Mark 2
 
 This has no timer. Might be usable in single user mode. (Could be supported fairly easily plugged into a backplane that contained a timer source or with one added to the board itself).
+
+Done now we have tickless support.
 
 ## Tatung Einstein 256
 
