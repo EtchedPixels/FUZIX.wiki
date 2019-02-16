@@ -2,8 +2,7 @@ Fuzix divides memory management models as follows
 
 ## Flat
 
-A system with a single flat address space and no hardware memory management or segment registers. Currently this is supported by keeping one process in memory and swapping others. Work is in progress to support a 'soft' MMU for 32bit
-flat machines where it makes sense to use copying to fake fork() behaviour. Works very well today for small amounts of memory. With large amounts of memory the swap model stops making sense but these machines would be expected to use SoftMMU.
+A system with a single flat address space and no hardware memory management or segment registers. Currently this is supported either by keeping one process in memory and swapping others.
 
 ## Fixed Common And Bank
 
@@ -15,13 +14,13 @@ Systems with 16bit address space divided into four 16K chunks each of which can 
 
 ## 8K Banks
 
-Support for 8K banking to make proper use of the 8K MMU on some 6809 systems, as well as to support other 8K platforms. Currently only works if you don't need a common space mapped. WIP to fix that.
-
-Under Development
+Support for 8K banking to make proper use of the 8K MMU on some 6809 systems, as well as to support other 8K platforms.
 
 ## Soft MMU
 
 A variant of the flat memory space where the kernel tries to create new processes at free virtual addresses but fork, swapping and lack of linear space is handled by swapping banks of memory on task switch - somewhat akin to how Minix worked. This works OK because most of the time processes fork and then execve() and also provides a rather more sensible swap and paging model with larger amounts of RAM.
+
+Under Development
 
 ## Base/Limit
 
