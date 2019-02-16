@@ -15,6 +15,5 @@ Compared with ELKS it lacks
 
 - Sleeping block I/O
 - Dynamically sizeable executable layouts
-- The ability to have a secondary disk cache out of the main address space (in progress - but allowing all the disk cache to sit outside of the kernel mapping)
 
-The latter two really ought to be addressed eventually.
+The latter one really ought to be addressed eventually.
