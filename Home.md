@@ -27,7 +27,7 @@ Core code builds with gcc and some of the minimal asm bits sketched out.
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
 - [CC65](http://cc65.github.io/cc65/) (6502, 65C816), currentish git snapshot needed
 - GCC (68000, 8086, MSP430, 68HC11, PDP-11)
-- [ACK|(https://github.com/davidgiven/ack.git) (8080,8085)
+- [ACK](https://github.com/davidgiven/ack.git) (8080,8085)
 
 # Platforms
 
@@ -36,34 +36,41 @@ Currently the following systems are supported to some degree. See the Kernel/pla
 ## Current Ports
  - Amstrad NC100/NC200
  - Dragon 32/64 with MOO or Spinx cartridge
+ - Linc80 with 16K banked memory
  - Memotech 512
  - Microbee series
+ - Multicomp 09 (FPGA 6809 system)
  - MSX2
  - N8VEM/RBSBC v2
  - N8VEM Mark 4
- - Multicomp 09 (FPGA 6809 system)
  - P112
  - RC2014 (512K banked and 64k+ROM both require the RTC card)
- - SC108 (not yet released)
+ - Sam Coupe
+ - SC108
  - SocZ80 (FPGA super fast Z80 system)
  - Tandy COCO2 with IDE or SD cartridge including flash ROM
  - Tandy COCO3
  - Tandy TRS80 Model I, III and 4/4D/4P
+ - Timex TC2068 with DivIDE/twister and suitable cartridge
+ - Tiny68K/Tiny68KRC
  - Video Genie (aka Dick Smith/TRZ/PMC)
  - Zeta V1
  - Zeta V2
+ - ZX Spectrum 128K with DivIDE/DivMMC
+ - ZX Spectrum +3 with ZXMMC or similar
+
 
 ## In Progress
  - Amstrad PCW8256 series
  - Cromemco
  - EACA Video Genie with EG64 banked memory (or TRS80 with clone of EG64 such as the Lubomir Soft Banker)
  - LNW80
+ - MSX1
  - Nascom/Gemini
- - Sam Coupe
 
 ## Bitrotted
  - MSP430fr5969
- - ZX128
+
 
 ## Virtual Platforms For Core Debug/Development
  - v65 - simple banked 6502 emulator
