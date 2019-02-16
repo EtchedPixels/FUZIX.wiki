@@ -4,6 +4,14 @@
 
 Fairly stable. Boots to userspace and runs applications.
 
+## Z180
+
+Fairly stable. Boots to userspace and runs applications.
+
+## 8080
+
+Fairly stable. Boots to userspace and runs applications.
+
 ## 6809
 
 Fairly stable. Boots to userspace and runs applications.
@@ -15,6 +23,10 @@ Some work was done on tgl6502, and also on the v65 virtual platform. It sort of 
 ## 65c816
 
 Stable and mostly complete port both for small memory (<=512K) and large (512K-8MB) systems. Fuzix can't really usefully use 8MB however.
+
+## 68000
+
+Fairly stable. Boots to userspace and runs applications.
 
 # Standard Banking Types
 
@@ -72,13 +84,14 @@ ROM is bankable in 16K with a lot of ROM space available. RAM is split into 16K 
 
 ## SAM Coupe
 
-32K banks but with 16K granularity. 32K banking should work but there may be tricks we can pull with the better granularity. 32K banking is in progress.
+32K banks but with 16K granularity. We don't make use of the extra granularity.
 
 ## Sinclair Spectrum And Clones
 
 ### Sinclair Spectrum 128K and +2 grey ('classic')
 
-The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. The cannot however be RAM as the R/W select line is not routed to the cartridge. Requires a banked SDCC setup and is currently rather silly.
+The top 16K is bankable but not the rest. Video placement is quite restricted. Low 16K is always ROM. Strictly speaking the low 16K ROM can also be banked as ROM cartridges via the Interface 2 expansion. They cannot however be RAM as the R/W select line is not routed to the cartridge. Requires a banked SDCC setup and is currently rather silly.
+Supported only for systems with DivIDE/DivMMC adapters that allow RAM in the low 16K.
 
 ### Sinclair Spectrum +2A/B and +3
 
@@ -119,7 +132,7 @@ FPGA T80 based platform. Has a 4K paging MMU with caches and including R/O page 
 
 ## TRS80
 
-Later models have two 32K banks but weird rules about only being allowed one extended bank mapped at a time. Not clear if Supermem/Megamem boards would address this
+Later models have four 32K banks but weird rules about only being allowed one extended bank mapped at a time. 
 
 ## Z180
 
