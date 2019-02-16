@@ -1,8 +1,10 @@
 # Architectures
 ## Z80
-The Z80 codebase supports multiple different retro and hobbyist Z80 platforms. A good minimum configuration is about 96K of RAM plus a hard disk. Banking of some kind is needed for the Z80 port. The linker has been modified so that the kernel can reside in multiple 16K banks at the same address in order to suit platforms like the Spectrum 128K. The Z80 code supports fixed banks with a common area, 16K banks, with single and multiple processes in memory. The kernel uses no undocumented instructions but the SDCC floating point libraries do, however these work fine with Z180 and Z80 FPGA clones. IEEE doubles are not supported but act instead as floats.
+The Z80 codebase supports multiple different retro and hobbyist Z80 platforms. A good minimum configuration is about 96K of RAM plus a hard disk. Banking of some kind is needed for the Z80 port. The linker has been modified so that the kernel can reside in multiple 16K banks at the same address in order to suit platforms like the Spectrum 128K. The Z80 code supports fixed banks with a common area, 16K banks, with single and multiple processes in memory. The kernel uses no undocumented instructions. IEEE doubles are not supported but act instead as floats.
 ## Z180
 Supported using the banked model and the Z80 codebase. Better memory management might be possible with some kind of base/limit memory allocator (perhaps steal the ELKS one), but the current supported platforms tend to have 512K+ memory so it's a non issue at this point.
+## 8080
+The 8080 port runs on a virtual 8080 emulation. Only the banked model is currently supported although it should be possible to support a single process model given a disk controller with DMA. The compiler used is the ACK 8080 compiler, and this needs to be from at least Feb 16th 2019. Because of the compiler support and some ABI differences 8080 userspace binaries will not currently run on Z80 kernels.
 ## 6502
 The 6502 port now runs on the tgl6502 (somewhat bitrotted initial experiments), and on the v65 virtual 6502 platform. You need a reasonably modern cc65 tree to build it. Floating point is not supported and there are some other awkward compiler limits with large stack variables. The current platforms use 16K banking or fixed bank/common.A minimum of 128K RAM is recommended. Signal handling and some pre-emption features are not yet complete and parts of the build still have to be done by hand as the tooling isn't completed.
 ## 65C816
@@ -21,10 +23,11 @@ Core code builds with gcc toolchain, basics of a PC port slowing being added.
 Core code builds with gcc and some of the minimal asm bits sketched out.
 
 # Compilers
-- [SDCC 3.6](http://sdcc.sourceforge.net) (Z80) 
+- [SDCC 3.8](http://sdcc.sourceforge.net) (Z80) 
 - [gcc + lwtools](http://lwtools.projects.l-w.ca/) (6809)
 - [CC65](http://cc65.github.io/cc65/) (6502, 65C816), currentish git snapshot needed
 - GCC (68000, 8086, MSP430, 68HC11, PDP-11)
+- [ACK|(https://github.com/davidgiven/ack.git) (8080,8085)
 
 # Platforms
 
