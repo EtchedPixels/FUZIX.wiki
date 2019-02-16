@@ -7,13 +7,8 @@ The TODO List
 
 - Much debugging
 - Implement a map_page_low map_page_high helper pair so that we can have generic tricks.s code for 16K banking (using them for the fork bank copy). (Half way there)
-- Implement paging stubs for 32K banking that flip user<->kernel and stack while fliping the full address space
-- Combine them in 32K banking mode with support for map_page_low + bounce buffer to get a common tricks.s,
-  and for a 32K banked generic usercopy
-- Relocatable binary format
-- Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS, and interleaved maps as in 8086 Unix platforms.
+- Relocatable binary format with stack low and data above (so brk can expand memory without chmem hacks), as in ELKS, and interleaved maps as in 8086 Unix platforms. Not needed possibly - Will Sowerbutts had a more cunning plan at least for 16K and 8K banking (which are the only interesting case)
 - "Shared" library support and maybe RLE compressed binaries. Shared in the sense of disk saving not memory
-- Report CPU type (Z80/Z180/T80 etc)
 - Finish post 2038 support (rework superblock bias field and propogate into inodes)
 - UZIX has a clever space saving merge of chown/chmod
 - UZIX symbolic links
@@ -39,4 +34,3 @@ statfs, sysconf(*), sysfs, sysi86, ustat(obsolete). what can we do in userspace 
 - TCP/IP (in progress)
 - Add a stack overflow sentinel and kill
 - Bankable userspace processes ?
-- Support for an out of kernel space secondary cache (as in ELKS - eg to use C128 RBU space to back fd) (in progress)
