@@ -84,6 +84,12 @@ Hard disk and memory banking for the top 32K were supported with add on cards bu
 
 Priority: very low (no open emulator, very obscure but interesting machine)
 
+## LiNC80
+
+Has only a 16K banking window for memory so as well as being an obscure homebrew system would also be difficult to support sensibly.
+
+Done
+
 ## LOBO Max
 
 Start with a TRS80 model 1 compatible system and add much of what the model 4 can do - but differently.
@@ -123,7 +129,7 @@ Priority: Low (once the Cromemco port is done it will be worth looking how to bu
 
 Lot of documentation gaps, and a rather awkward 32Kish banking system. The 32K/32K split requires core Fuzix kernel work to enable, although a simple 32K banked mode could probably be brought up today with no changes
 
-Priority: High (in order to get 32K/32K supported and debugged). Port now in progress.
+Done.
 
 ## ZX Spectrum Next
 
@@ -185,10 +191,6 @@ There is no real open source 65c816 compiler option. That is probably the single
 
 The top 16K is fixed as MOS and while you can get a lot of memory in the 16K 'sideways' window, you would have to get the kernel banked into sideways ROM with its common and data in the low 32K *and* get all the bits MOS demands and apps in the low 32K and 16K of sideways. Task switching would involve a lot of copying with a 6502 processor at quite low clock rate. Worse yet the video is stuck in the middle of memory so you'd
 have to teach cc65 to link applications with a 1K hole in them !
-
-## LiNC80
-
-Has only a 16K banking window for memory so as well as being an obscure homebrew system would also be difficult to support sensibly.
 
 ## N8VEM Mark 2
 
