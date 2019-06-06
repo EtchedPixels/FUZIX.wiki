@@ -84,6 +84,12 @@ Hard disk and memory banking for the top 32K were supported with add on cards bu
 
 Priority: very low (no open emulator, very obscure but interesting machine)
 
+## KC85/4
+
+East German highly expandable and modular machine based around a U880 (Z80 clone) along with CTC and PIO. The memory map is weird as different modules can be mapped into different spaces - 16K ones into any 16K bank, 64K ones across the whole of memory in 16K chunks, but big ones are stuck at 8000-BFFF. The second complication is that the disk I/O (including modern GIDE add ons) lives on the disk interface which is a separate Z80 faster Z80 clone with a 64K linear memory and which talks to the main machine via a shared memory window.
+
+Priority: very low (probably needs to be done by someone who understands the architecture)
+
 ## LiNC80
 
 Has only a 16K banking window for memory so as well as being an obscure homebrew system would also be difficult to support sensibly.
