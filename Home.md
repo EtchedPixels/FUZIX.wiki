@@ -5,6 +5,8 @@ The Z80 codebase supports multiple different retro and hobbyist Z80 platforms. A
 Supported using the banked model and the Z80 codebase. Better memory management might be possible with some kind of base/limit memory allocator (perhaps steal the ELKS one), but the current supported platforms tend to have 512K+ memory so it's a non issue at this point.
 ## 8080
 The 8080 port runs on a virtual 8080 emulation. Only the banked model is currently supported although it should be possible to support a single process model given a disk controller with DMA. The compiler used is the ACK 8080 compiler, and this needs to be from at least Feb 16th 2019. Because of the compiler support and some ABI differences 8080 userspace binaries will not currently run on Z80 kernels.
+## 8085
+Very close to the 8080 port this uses the extra 8085 fetures. Only the banked model is currently supported. The same compiler and tools are used. An RC2014 8085 is supported as well as emulation.
 ## 6502
 The 6502 port now runs on the tgl6502 (somewhat bitrotted initial experiments), and on the v65 virtual 6502 platform. You need a reasonably modern cc65 tree to build it. Floating point is not supported and there are some other awkward compiler limits with large stack variables. The current platforms use 16K banking or fixed bank/common.A minimum of 128K RAM is recommended. Signal handling and some pre-emption features are not yet complete and parts of the build still have to be done by hand as the tooling isn't completed.
 ## 65C816
@@ -16,11 +18,11 @@ Somewhat bitrotted port with userspace and shell. Very tight on memory
 ## 6811K0 etc
 Core kernel code built, currently putting together a 68HC811 board and developing the boot ROM for it.
 ## 68000
-Currently supports single process in memory models aimed at low end SBC platforms. Able to fit under 64K and run protected on platforms that can be jumpered for low 64K protection, and makes proper use of user and supervisor modes. Work in progress to support banked, MMU and eventually 'fake MMU' setups.
+Currently supports single process in memory models aimed at low end SBC platforms. Able to fit under 64K and run protected on platforms that can be jumpered for low 64K protection, and makes proper use of user and supervisor modes. Flat MMUless models are also supported including the Tiny68K platform.
 ## 8086
 Core code builds with gcc toolchain, basics of a PC port slowing being added.
 ## PDP/11
-Core code builds with gcc and some of the minimal asm bits sketched out.
+Core code builds with gcc and some of the minimal asm bits sketched out. Currently blocked by binutils bugs.
 
 # Compilers
 - [SDCC 3.8](http://sdcc.sourceforge.net) (Z80) 
@@ -47,6 +49,8 @@ Currently the following systems are supported to some degree. See the Kernel/pla
  - RC2014 (512K banked and 64k+ROM both require the RTC card)
  - Sam Coupe
  - SC108
+ - SC111
+ - SC114
  - SocZ80 (FPGA super fast Z80 system)
  - Tandy COCO2 with IDE or SD cartridge including flash ROM
  - Tandy COCO3
