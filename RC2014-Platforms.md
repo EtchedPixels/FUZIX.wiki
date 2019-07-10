@@ -25,18 +25,14 @@ Required
 
 This requires the core of the OS image is burned into EPROM instead of the boot monitor and CP/M support. It's not a sensible Fuzix configuration. It was done to prove it was possible.
  
-## SC108
+## SC108/SC114
 Required
 - SC108 CPU/RAM/ROM card
 - IDE CF card
 - Standard SIO or ACIA
 - CTC or RTC
 
-The SC108 ROM lacks the necessary support to use the upper 64K bank. A small ROM patch is included with the Fuzix sources to address this limit. The platform only has 128K of RAM so while fine for single user isn't as fast as the 512K RAM/ROM set up nor suitable for running things in the background.
-
-## SC114
-
-In progress. Very similar to the SC108
+The SC108 ROM lacks the necessary support to use the upper 64K bank. A small ROM patch is included with the Fuzix sources to address this limit. The platform only has 128K of RAM so while fine for single user isn't as fast as the 512K RAM/ROM set up nor suitable for running things in the background. The SC114 ROM does include the needed routines.
 
 ## T68KRC
 Required
