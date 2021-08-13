@@ -8,25 +8,49 @@ Fairly stable. Boots to userspace and runs applications.
 
 Fairly stable. Boots to userspace and runs applications.
 
+## eZ80
+
+Basic support is there, no real fleshed out platform
+
 ## 8080
 
 Fairly stable. Boots to userspace and runs applications.
+
+## 8085
+
+Fairly stable. Boots to userspace and runs applications.
+
+## 6800
+
+Early work only - compiler debug required
+
+## 6303/6803
+
+Mostly working - runnable user space but some compile related bugs remain
 
 ## 6809
 
 Fairly stable. Boots to userspace and runs applications.
 
+## 68HC11
+
+Fairly stable. Boots to userspace and runs applications.
+
 ## 650x
 
-Some work was done on tgl6502, and also on the v65 virtual platform. It sort of works but isn't really stable and polished.
+Fairly stable. Boots to userspace and runs applications.
 
 ## 65c816
 
-Stable and mostly complete port both for small memory (<=512K) and large (512K-8MB) systems. Fuzix can't really usefully use 8MB however.
+Stable but needs banked memory due to compiler limits
 
 ## 68000
 
 Fairly stable. Boots to userspace and runs applications.
+
+## ARM
+
+Starting to come together
 
 # Standard Banking Types
 
