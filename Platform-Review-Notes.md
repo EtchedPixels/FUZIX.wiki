@@ -161,7 +161,7 @@ In theory this is doable using a microdrive as swap and putting a banked kernel 
 
 ## Tandy MC10 with MCX128 expansion
 
-Firstly this would need a new compiler (probably a port of pcc or cc65) to generate 6801 code. Secondly the MCX128 doesn't have an I/O device attached so some kind of add on disk interface might be needed. The CPU is also very slow and may not be up to bitbanging SD at a useful rate.
+The MCX128 doesn't have an I/O device attached so some kind of add on disk interface might be needed. The CPU is also very slow and may not be up to bitbanging SD at a useful rate. Would need a combo an MCX128 and a proper (not bitbang) SD or IDE device.
 
 ## Tandy WP-2
 
@@ -179,7 +179,7 @@ Video RAM can be either at 4000-5FFF, or in one of the banked pages. This would 
 
 From E000 to FFFF it's all I/O devices and ROMs.
 
-For the MO6, the addresses are different, but the problems are mostly the same.
+For the MO6, the addresses are different, but the problems are mostly the same. For the TO8/9+ it looks just about doable, for the MO6 even as a cartridge may not. Would however need a lot of info on boot disks etc which appears to only be in French.
 
 ## Zeta Mark 1
 
@@ -191,12 +191,11 @@ Done (with better hacks than the FIFO one)
 
 ## Apple IIgs
 
-There is no real open source 65c816 compiler option. That is probably the single sole barrier. There is now a 65C816 port to a simple simulation platform, but it uses cc65 so isn't optimized in any way for the processor.
+There is no real open source 65c816 compiler option. That is probably the single sole barrier. There is now a 65C816 port to a simple simulation platform, but it uses cc65 so isn't optimized in any way for the processor and the compiler generate code that only works in bank 0.
 
 ## BBC Micro
 
-The top 16K is fixed as MOS and while you can get a lot of memory in the 16K 'sideways' window, you would have to get the kernel banked into sideways ROM with its common and data in the low 32K *and* get all the bits MOS demands and apps in the low 32K and 16K of sideways. Task switching would involve a lot of copying with a 6502 processor at quite low clock rate. Worse yet the video is stuck in the middle of memory so you'd
-have to teach cc65 to link applications with a 1K hole in them !
+The top 16K is fixed as MOS and while you can get a lot of memory in the 16K 'sideways' window, you would have to get the kernel banked into sideways ROM with its common and data in the low 32K *and* get all the bits MOS demands and apps in the low 32K and 16K of sideways. Task switching would involve a lot of copying with a 6502 processor at quite low clock rate. Worse yet the video is stuck in the middle of memory so you'd have to teach cc65 to link applications with a 1K hole in them !
 
 ## N8VEM Mark 2
 
