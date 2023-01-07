@@ -8,7 +8,7 @@ Some initial porting but no fully fledged platform.
 ## 8080
 The 8080 port runs on a virtual 8080 emulation. Only the banked model is currently supported although it should be possible to support a single process model given a disk controller with DMA. The compiler used is the ACK 8080 compiler, and this needs to be from at least Feb 16th 2019.
 ## 8085
-Very close to the 8080 port this uses the extra 8085 fetures. Only the banked model is currently supported. The same compiler and tools are used. An RC2014 8085 is supported as well as emulation.
+Very close to the 8080 port this uses the extra 8085 fetures. Only the banked model is currently supported. Currently working on ironing out the bugs in this and a new 8085 C compiler to get the full benefits of the CPU. Runs on the RC2014-8085 platform.
 ## 6502
 This is a fairly complete port and currently runs on the rc20914-6502 platform. It's difficult to see how to port it to most period 6502 machines as they tend to lack memory (or fill it with ROM), and when they have memory they bank it in strange ways.
 ## 65C816
@@ -18,7 +18,7 @@ Work in progress - debugging the compiler
 ## 6803/6303
 Fairly complete port for the rc2014-6803/6303 board. There are still some compiler bugs to deal with but it mostly works.
 ## 6809
-The 6809 platform supports the Tandy COCO2/Dragon 64 with cartridge, the Tandy COCO3, and some other platforms including the FPGA based 'multicomp'. The 6809 tree is built with gcc6809 and the compactness of the code means it is just about possible to run in 64K of memory with serial console.
+The 6809 platform supports the Tandy COCO2/Dragon 64 with cartridge, the Tandy COCO3, and some other platforms including the FPGA based 'multicomp' and rc2014-680. The 6809 tree is built with gcc6809 and the compactness of the code means it is just about possible to run in 64K of memory with serial console.
 ## MSP430
 Somewhat bitrotted port with userspace and shell. Very tight on memory
 ## 68HC11
@@ -31,8 +31,11 @@ Core code builds with gcc toolchain, basics of a PC port slowing being added.
 Work in progress ports to armm0 (Raspberry Pi PICO) and armm4.
 ## PDP/11
 Core code builds with gcc and some of the minimal asm bits sketched out. Currently blocked by binutils bugs.
-## Tensilica (ESP8266)
-Platform specific full port.
+## Tensilica (ESP8266, ESP32)
+Platform specific full port for ESP86, basic ESP32 port
+## Warrex Centurion CPU6
+Mostly being used to debug the compiler at this point
+
 
 # Compilers
 - [SDCC 3.8](http://sdcc.sourceforge.net) (Z80) 
