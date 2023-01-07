@@ -66,9 +66,9 @@ Priority: low
 
 ## Geneve
 
-What the TI99/4A should have been. 512K-2MB RAM, floppy and hard disks, nice graphics. There is a gcc target for this processor although it's old and it's not clear how solid the port is.
+What the TI99/4A should have been. 512K-2MB RAM, floppy and hard disks, nice graphics. There is a gcc target for this CPU but it's junk grade. Working on a pcc for this and the rc2014-tms9995.
 
-Priority: very low
+Priority: in progress
 
 ## Grundy Newbrain
 
@@ -129,7 +129,7 @@ S100 is a bus not a system. It's a big challenge to deal with because in the S10
 
 It isn't clear what the right approach is given that S.100 systems differ on memory management, CPU features, I/O devices and just about everything else imaginable.
 
-Priority: Low (once the Cromemco port is done it will be worth looking how to build from there)
+Priority: sort of Done. There is now a target that sits over a CP/M 2.2 BIOS + some additional code. Not enough to address graphics cards and some other bits.
 
 ## Sam Coupe
 
@@ -180,6 +180,8 @@ Video RAM can be either at 4000-5FFF, or in one of the banked pages. This would 
 From E000 to FFFF it's all I/O devices and ROMs.
 
 For the MO6, the addresses are different, but the problems are mostly the same. For the TO8/9+ it looks just about doable, for the MO6 even as a cartridge may not. Would however need a lot of info on boot disks etc which appears to only be in French.
+
+Status: Basic design put together, doesn't appear to be a way to set the RAM up so it works out
 
 ## Zeta Mark 1
 
