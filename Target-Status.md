@@ -107,7 +107,7 @@ MSX system with mapper, at least 128K RAM and MegaFlashROM. Fairly basic at this
 ## MTX
 
 Memotech MTX. 0.3.1 works nicely. Currently broken in git as the VDP drivers need a rework to match core changes. Only supports the
-CF22/CF2+. No rememorizer/rememotech support.
+CF2/CF2+. No rememorizer/rememotech support.
 
 ## Multicomp09
 
@@ -185,7 +185,7 @@ RC2014 system with 8085 CPU, 16550A serial, PPIDE and 512K linear memory (uses t
 
 RC2014 system with Z80 CPU and 512/512K memory card. Large number of supported boards and components including running with TMS9918A and PS/2 keyboard.
 
-## Z80SBC64 and Z80MB64
+## RC2014 Z80SBC64 and Z80MB64
 
 RC2014 style system. Minimal proof of concept.
 
