@@ -14,11 +14,11 @@ Basic kernel bootstrap is done. Needs the disk interfaces finishing so it can ac
 
 ## Centurion
 
-Being used primarily for compiler debug. Not a menaingful port yet - or possibly ever
+Being used primarily for compiler debug. Not a meaningful port yet - or possibly ever
 
 ## COCO2 Cartridge
 
-Kernel on a cartridge plus IDE or COCO-SDC for 64K COCO2 or Dragon64. Functional but fairly minimally featured due to size limits
+Kernel on a cartridge plus IDE or COCO-SDC for 64K COCO2 or Dragon64.
 
 ## COCO2
 
@@ -38,15 +38,15 @@ Experiment in running over a CP/M 3 BIOS. Not yet usable, not clear this will ac
 
 ## Cromemco
 
-Classic Z80 Cromemco banked system support. No hard disk support at this point.
+Classic Z80 Cromemco banked system support. No hard disk support at this point (lack of documentation).
 
 ## Dragon-mooh
 
-Dragon 32/64 with the Mooh SD/memory adapter. Fairly complete support.
+Dragon 32/64 with the Mooh SD/memory adapter. Fairly complete support. Can run larger programs than the less flexible NX32 card
 
 ## Dragon-nx32
 
-Dragon 32/64 with the Spinx32 SD/memory adapter. Fairly complete support. Can run larger programs than the less flexible Mooh card
+Dragon 32/64 with the Spinx32 SD/memory adapter. Fairly complete support. 
 
 ## Easy Z80
 
@@ -91,6 +91,10 @@ Another Retro design. Needs a system with a 16K expansion card, of which afaik t
 ## Micro80
 
 A Z84C15 based system based upon an integrated Z80 processor. Fairly basic initial port.
+
+## MO6
+
+Thomson MO5N/MO6. Bring up in progress in parallel with TO8
 
 ## MPM
 
@@ -179,7 +183,7 @@ RC2014 system with 68HC11 CPU, 512/512K memory card, IDE or SD (on the 68HC11 SD
 
 ## RC2014-8085
 
-RC2014 system with 8085 CPU, 16550A serial, PPIDE and 512K linear memory (uses the banking on the 8085 card). 0.3.x stable. Git no debugging with new compiler.
+RC2014 system with 8085 CPU, 16550A serial, PPIDE and 512K linear memory (uses the banking on the 8085 card). 0.3.x stable. Git now debugging with new compiler.
 
 ## RC2014
 
@@ -215,7 +219,7 @@ A fairly generic banked take on the Grant Searle systems. Needs an external time
 
 ## SBCv2
 
-Fairly classic Z80 retrocomputer with banked memory. All the baisc functionality is supported. Needs an external timer source. Heavily documented to try and provide a simple to understand reference port.
+Fairly classic Z80 retrocomputer with banked memory. All the basic functionality is supported. Needs an external timer source. Heavily documented to try and provide a simple to understand reference port.
 
 ## SC108
 
@@ -261,6 +265,14 @@ TC2068 with 64K cartridge. A proof of concept support to the Timex TC2068 with 6
 
 68000 system with IDE and 16MB of RAM. The RTC on the later version is not supported.
 
+## TO8
+
+Thomson TO8, TO8D, TO9+. Bring up in progress. Not yet functional
+
+## TO9
+
+The earlier Thomson TO9 model. Bring up in progress in parallel with TO8. More limited due to memory arrangement. The 7/70 isn't supported as it would need banking support adding to the 6809 build setup and tools.
+
 ## Tom's SBC
 
 Fairly classic retro SBC. Needs minor board mods and an external timer.
@@ -276,7 +288,7 @@ card set up Alpha style. (or you could tweak the kernel for whatever you have)
 
 ## TRS80
 
-TRS80 Model 4. 128K machine and tandy hard disk. Can also support the Huffman style memory expansion. No support for XLR8R. Floppies need a bit more work. No support for the Alpha tech supermem at this point.
+TRS80 Model 4. 128K machine and Tandy hard disk. Can also support the Huffman style memory expansion. No support for XLR8R. Floppies need a bit more work. No support for the Alpha tech supermem at this point. No support for the extended features on the FreHD.
 
 ## UBEE
 
@@ -296,7 +308,7 @@ Initial testing for compiler and library bring up on the NS32K series processors
 
 ## VZ200
 
-Bring up in progress port the VZ200/300 systems from Vtech.
+Support for VZ200/300 systems from Vtech combined with the VZ200 SD loader. Display is rather limited by the text mode 6847, but systems with the Australian paged 8K video mod will flip to 256x192 bitmap mode at the cost of a lot more flicker.
 
 ## YAZ180
 
@@ -357,10 +369,6 @@ Just some initial scribblings for ZX Evolution support
 ## ZXUno
 
 WIP ZX Uno specific port. Does not yet work - use the ZXDIV port
-
-
-
-
 
 
 
